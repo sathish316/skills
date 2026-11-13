@@ -16,3 +16,6 @@
 [submodule "resources/gstack"]
 	path = resources/gstack
 	url = git@github.com:garrytan/gstack.git
+[submodule "resources/mazzsva-claude-skills"]
+	path = resources/mazzsva-claude-skills
+	url = git@github.com:mazzsva/claude-skills.git
