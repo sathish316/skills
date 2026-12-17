@@ -46,6 +46,14 @@ reviewers will actually see them.
    configuration and seeded or fixture data only — never production data,
    credentials, or endpoints. Record the environment (OS/runtime versions,
    how the app was run) for the report.
+   **Untrusted code:** if the PR comes from a fork, or from an author
+   without write access to the repo, running its tests, build scripts, or
+   app executes code nobody trusted yet. Run it only in a disposable
+   sandbox (container or VM with no secrets, tokens, SSH keys, or cloud
+   credentials mounted, and no access to internal networks). If no such
+   sandbox is available, stop and ask the requester before running
+   anything; until they say yes, limit QA to reading the diff and mark
+   execution-based cases as Blocked with that reason.
 4. **Run the existing checks, scoped to the change.** The repo's unit/
    integration tests for touched modules, plus linters, type checks, and
    build if the change could affect them. Widen to the full suite when the
@@ -132,6 +140,8 @@ them.
   a related case. Results bind to the exact head SHA recorded.
 - No production data, credentials, or endpoints, ever. If a case can only be
   verified in production, it is Not tested with that reason.
+- Never run code from a fork or an outside contributor on a machine that
+  holds secrets. Sandbox it, or ask the requester first (see step 3).
 - Preserve the PR body outside the markers exactly — including other tools'
   sections (e.g. `auto-demo`'s). Fetch fresh before writing; if the body
   changed under you, re-apply your section to the new body rather than
