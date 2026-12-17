@@ -1,6 +1,6 @@
 ---
 name: auto-demo
-description: Use when asked to add a demo to a pull request — e.g. "demo this PR", "auto-demo", "add screenshots/video of the change to the PR". Captures the real running app (screenshots for static UI changes, short video/GIF for flows and motion), hosts the media so it renders in the PR body, and updates the PR's Demo section between auto-demo markers. Complements auto-qa (test evidence) and auto-pr-reviewer (code judgement).
+description: Use when asked to add a demo to a pull request — e.g. "demo this PR", "auto-demo", "add screenshots/video of the change to the PR". Captures the real running app (screenshots for static UI changes, short video/GIF for flows and motion, or a step-by-step text walkthrough), hosts the media so it renders in the PR body, and updates the PR's Demo section between auto-demo markers. Complements auto-qa (test evidence) and auto-pr-reviewer (code judgement).
 ---
 
 # Auto Demo
@@ -32,6 +32,11 @@ for what it is.
      (aim under ~30 seconds; trim dead time at the start/end).
    - CLI/API change → terminal capture or a fenced code block with the real
      command and its real output. Do not screenshot text that could be text.
+   - Text walkthrough → when the requester asks for a text demo, or when
+     the change cannot be captured as media here. Write numbered steps of
+     what a user does and what they see at each step, quoting the real UI
+     text, messages, or output observed while running the app. Label it as
+     a text walkthrough, never as a recording.
    - No user-visible change (refactor, internal plumbing) → say so in the
      Demo section and stop; a demo of nothing is noise. Point to `auto-qa`
      evidence instead.
@@ -65,8 +70,12 @@ for what it is.
       `github.com/user-attachments/assets/…` URL.
    2. **Commit to the PR branch** under `docs/demo/<pr-number>-<slug>.png`
       (or `.webm`/`.gif`) and reference it as
-      `https://github.com/<owner>/<repo>/blob/<branch>/docs/demo/<file>?raw=true`.
-      This renders inline for logged-in viewers, including on private
+      `https://github.com/<owner>/<repo>/blob/<commit-sha>/docs/demo/<file>?raw=true`,
+      using the full SHA of the commit that added the file. Do not use the
+      branch name: PR branches are usually deleted after merge, and a
+      branch-based link then 404s. A SHA link keeps working after the
+      branch is gone, because GitHub keeps PR commits reachable. This
+      renders inline for logged-in viewers, including on private
       repos. It adds binary weight to history, so keep files small
       (compress screenshots; prefer WebM over GIF for anything long) and
       ask before committing anything large (rule of thumb: > a few MB) or
@@ -128,6 +137,21 @@ previous release, …).>*
 For CLI/API changes, the section is a fenced block with the exact command
 and its real, unedited output (trimmed only for length, with `…` marking
 the trim), plus one sentence on what to notice.
+
+For a text walkthrough, the section is:
+
+```markdown
+<!-- auto-demo:start -->
+## Demo (text walkthrough)
+
+Walked through on `<short SHA>` running <how>. No screenshots or video.
+
+1. <What the user does.> → <What they see, quoting real UI text or output.>
+2. <Next step.> → <Observed result.>
+
+What to notice: <one sentence on the change this shows.>
+<!-- auto-demo:end -->
+```
 
 ## Guardrails
 
