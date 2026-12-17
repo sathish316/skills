@@ -97,7 +97,7 @@ handoff:
   auto_demo: null
 
 manifest:
-  # Folder for the feature manifest shared by the three PDLC skills.
+  # Folder for the feature manifest shared by the PDLC skills.
   # Should match the other PDLC skills' manifest.dir in the same repo.
   # examples: docs/pdlc/{feature} | .agents/pdlc/{feature}
   dir: null

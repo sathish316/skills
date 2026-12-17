@@ -19,6 +19,17 @@ template: null
 # example: docs/templates/my-design-template.md
 custom_template_path: null
 
+limits:
+  # Words counted as one page when estimating pages.
+  # options: 300 | 400 | 500 | 600 | (any number)
+  words_per_page: null
+  # Most words in the spec body (diagrams, code blocks and appendix excluded).
+  # options: 0 (no limit) | 2000 | 4000 | 6000 | (any number)
+  max_words: null
+  # Most pages in the spec body.
+  # options: 0 (no limit) | 4 | 8 | 12 | (any number)
+  max_pages: null
+
 destination:
   # Where to publish the architecture spec.
   # options: repo | confluence | google-docs | notion | other
@@ -68,7 +79,7 @@ interview:
   max_questions: null
 
 manifest:
-  # Folder for the feature manifest shared by the three PDLC skills.
+  # Folder for the feature manifest shared by the PDLC skills.
   # {feature} is replaced by the feature slug.
   # examples: docs/pdlc/{feature} | .agents/pdlc/{feature}
   dir: null

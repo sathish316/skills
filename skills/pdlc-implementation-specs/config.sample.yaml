@@ -25,6 +25,17 @@ breakdown:
   # examples: T (T01, T02) | TASK- | the Jira project key
   id_prefix: null
 
+limits:
+  # Words counted as one page when estimating pages.
+  # options: 300 | 400 | 500 | 600 | (any number)
+  words_per_page: null
+  # Most words in each task's implementation spec (code blocks excluded).
+  # options: 0 (no limit) | 500 | 1000 | 2000 | (any number)
+  max_words: null
+  # Most pages in each task's implementation spec.
+  # options: 0 (no limit) | 1 | 2 | 4 | (any number)
+  max_pages: null
+
 destination:
   # Where to put the implementation specs.
   # options: repo | confluence | jira | github-issues | google-docs | notion | other
@@ -90,7 +101,7 @@ destination:
     description: null
 
 manifest:
-  # Folder for the feature manifest shared by the three PDLC skills.
+  # Folder for the feature manifest shared by the PDLC skills.
   # Should match pdlc-architecture's manifest.dir in the same repo.
   # examples: docs/pdlc/{feature} | .agents/pdlc/{feature}
   dir: null
