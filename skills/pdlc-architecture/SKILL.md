@@ -1,7 +1,7 @@
 ---
 name: pdlc-architecture
 description: >-
-  First step of the PDLC (product development lifecycle) chain. Use when the user wants an architecture spec, tech design, or RFC for something they are about to build, e.g. "pdlc architecture", "write an architecture spec for X", "grill me and write the design". Interviews the user one question at a time (grill-me style) until every section of the chosen template is answered, writes the spec from references/architecture-spec-template.md or references/rfc-template.md, and publishes it to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from .agents/pdlc-architecture/config.yaml and asks for anything unset. Hands off to pdlc-implementation-specs.
+  Architecture step of the PDLC (product development lifecycle) chain, after the optional pdlc-prd-prfaq. Use when the user wants an architecture spec, tech design, or RFC for something they are about to build, e.g. "pdlc architecture", "write an architecture spec for X", "grill me and write the design". Interviews the user one question at a time (grill-me style) until every section of the chosen template is answered, writes the spec from references/architecture-spec-template.md or references/rfc-template.md, and publishes it to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from .agents/pdlc-architecture/config.yaml and asks for anything unset. Hands off to pdlc-implementation-specs.
 ---
 
 # PDLC Architecture
@@ -22,11 +22,12 @@ ones are still open.
 ## Where this fits
 
 ```text
-pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
-(architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
+pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
+(PRFAQ + PRD,       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
+ optional)
 ```
 
-All three PDLC skills record what they produced in a shared feature manifest
+All PDLC skills record what they produced in a shared feature manifest
 (see [Feature manifest](#feature-manifest)) so the next skill can find the
 spec, wherever it was published.
 
@@ -67,10 +68,31 @@ Rules:
 If there is no repo yet (a greenfield idea), ask where the repo will be. If
 there is none, keep the answers for this run only and say they were not saved.
 
+## Length limits
+
+The YAML sets `limits.max_words` and `limits.max_pages` for the architecture spec, plus
+`limits.words_per_page` to turn words into an estimated page count. `0` means
+no limit for that measure. Ask for them, like any other setting, before
+drafting, because they decide how much detail fits.
+
+- Count words in the body: everything except the template's HTML comments,
+  the metadata table, and code blocks (diagrams are not counted). For pages, use the
+  destination's own page count when it gives one; otherwise estimate as words
+  divided by `words_per_page`, rounded up.
+- If a draft is over a limit, tighten it before showing it: cut repetition,
+  hedging, and background the reader does not need; prefer a table or a diagram to long prose. Keep every required
+  section and every contract, acceptance criterion, and decision.
+- If it still does not fit, show the user which sections are longest and ask
+  whether to raise the limit, cut scope, or move detail to an appendix that
+  the limit does not count (and say so in the document).
+- Report the final word count and page estimate against each limit.
+
 ## Inputs
 
-- What the user wants to build: a sentence, a PRD, a feature file, an issue,
-  or a conversation. If there is nothing to start from, ask for a one-paragraph
+- What the user wants to build: the feature manifest or the PRD and PRFAQ
+  from `pdlc-prd-prfaq`, another PRD, a feature file, an issue, a sentence, or
+  a conversation. When a PRD exists, start from its requirements and its
+  "Questions for architecture", and do not re-ask what it already answers. If there is nothing to start from, ask for a one-paragraph
   description before the interview.
 - Optional: an existing codebase (the current repo), related docs or links,
   constraints the user already knows.
@@ -98,7 +120,8 @@ Use the `template` setting. If it is unset, ask:
   it and treat its headings as the sections to fill.
 
 Choose before the interview, because the template decides what you must ask
-about.
+about. Settle the length limits (see [Length limits](#length-limits)) at the
+same time.
 
 ### 3. Grill: interview until every section is answered
 
@@ -138,6 +161,7 @@ Fill the chosen template. Rules:
   natural boundaries, ordering constraints, risky parts worth isolating.
 - Fill the spec's metadata block (feature slug, status `draft`, template,
   date).
+- Apply the length limits.
 
 Show the user a short summary of the draft (sections, key decisions, open
 questions) and ask for changes before publishing.
@@ -171,7 +195,8 @@ right, and record its path or URL.
 Write or update the feature manifest (below) with the spec's location and
 template. Then report:
 
-- Where the spec is (path or URL).
+- Where the spec is (path or URL), with its word count and pages against
+  the limits.
 - Key decisions in a few lines, and open questions.
 - Settings saved to `.agents/pdlc-architecture/config.yaml` this run.
 - Next step: `pdlc-implementation-specs` with this spec (or the manifest) as
@@ -193,9 +218,12 @@ architecture_spec:
   location: repo | confluence | google-docs | notion | other
   ref: <repo path or URL>
   status: draft | approved
+  words: <count>
+  pages: <count or estimate>
   updated: <YYYY-MM-DD>
 ```
 
+`pdlc-prd-prfaq` may already have written `prd_prfaq`;
 `pdlc-implementation-specs` adds `implementation_specs`, and `pdlc-develop`
 adds branches, worktrees, and PRs. Never delete another skill's section.
 

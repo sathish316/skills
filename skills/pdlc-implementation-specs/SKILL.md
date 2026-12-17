@@ -13,8 +13,9 @@ an order the dependencies allow.
 ## Where this fits
 
 ```text
-pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
-(architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
+pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
+(PRFAQ + PRD,       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
+ optional)
 ```
 
 Each implementation spec carries its own acceptance criteria, QA notes, and
@@ -53,6 +54,25 @@ Rules:
    that does not exist) is treated as unset: say what was wrong and ask.
 7. Never write secrets into the YAML. Credentials come from connectors,
    signed-in CLIs, or environment variables.
+
+## Length limits
+
+The YAML sets `limits.max_words` and `limits.max_pages` for each implementation spec (each task's spec is checked on its own), plus
+`limits.words_per_page` to turn words into an estimated page count. `0` means
+no limit for that measure. Ask for them, like any other setting, before
+drafting, because they decide how much detail fits.
+
+- Count words in the body: everything except the template's HTML comments,
+  the metadata table, and code blocks. For pages, use the
+  destination's own page count when it gives one; otherwise estimate as words
+  divided by `words_per_page`, rounded up.
+- If a draft is over a limit, tighten it before showing it: cut repetition,
+  hedging, and background the reader does not need; link to the architecture spec instead of repeating it. Keep every required
+  section and every contract, acceptance criterion, and decision.
+- If it still does not fit, show the user which sections are longest and ask
+  whether to raise the limit, cut scope, or move detail to an appendix that
+  the limit does not count (and say so in the document).
+- Report the final word count and page estimate against each limit.
 
 ## Inputs
 
@@ -138,7 +158,8 @@ Iterate until the user approves. Do not write specs before approval.
 
 ### 4. Write an implementation spec per task
 
-Use the template from the `template` setting:
+Settle the length limits (see [Length limits](#length-limits)) first. Use
+the template from the `template` setting:
 
 - `default`: [references/implementation-spec-template.md](references/implementation-spec-template.md).
 - `custom`: the file at `custom_template_path`.
@@ -155,6 +176,8 @@ For each task, fill every section. Rules:
   `auto-demo` should capture) so the review skills have specific targets.
 - Note anything the implementer must not change (shared files owned by
   another task, public APIs).
+- Apply the length limits to each spec. A spec that cannot fit is often a
+  sign the task is too big: offer to split it before raising the limit.
 
 ### 5. Choose the destination and publish
 
@@ -208,7 +231,7 @@ Keep `pdlc-architecture`'s section as it is.
 Report:
 
 - Number of tasks and waves, with the table.
-- Where the specs are.
+- Where the specs are, and any spec over its word or page limit.
 - Requirements no task covers, and open questions carried into HITL tasks.
 - Settings saved to `.agents/pdlc-implementation-specs/config.yaml` this run.
 - Next step: `pdlc-develop` with the manifest as input.

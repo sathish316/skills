@@ -133,15 +133,17 @@ flowchart TD
 
 ## For features with the PDLC skills (spec to PR)
 
-PDLC stands for product development lifecycle. Three skills take a feature from an idea to reviewed PRs, and hand each PR to the auto-* review skills below.
+PDLC stands for product development lifecycle. Four skills take a feature from an idea to reviewed PRs, and hand each PR to the auto-* review skills below.
 
+1. /pdlc-prd-prfaq (optional): interviews you grill-me style, starting from the customer, then writes an Amazon-style PRFAQ (press release plus FAQ, `references/prfaq-template.md`) and a PRD (`references/prd-template.md`), each kept within the word and page limits you set for the repo, and publishes them to the repo, Confluence, Google Docs, Notion, or another connected place.
 1. /pdlc-architecture: interviews you one question at a time (in the style of [Matt Pocock's `grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)) until every section of the template is answered, then writes an architecture spec (`references/architecture-spec-template.md`) or an RFC (`references/rfc-template.md`, or your own template) and publishes it to the repo, Confluence, Google Docs, Notion, or another connected place.
-2. /pdlc-implementation-specs: reads that spec (from the repo, Confluence, Google Docs and so on), proposes tasks with dependencies, confirms them with you, then writes one implementation spec per task (`references/implementation-spec-template.md`) to the repo, Confluence, Jira, GitHub Issues, or another connected place.
-3. /pdlc-develop: run from Claude Code. Builds the task dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket.
-4. /auto-pr-reviewer, /auto-qa, /auto-demo on each PR (pdlc-develop offers this hand-off).
+1. /pdlc-implementation-specs: reads that spec (from the repo, Confluence, Google Docs and so on), proposes tasks with dependencies, confirms them with you, then writes one implementation spec per task (`references/implementation-spec-template.md`) to the repo, Confluence, Jira, GitHub Issues, or another connected place.
+1. /pdlc-develop: run from Claude Code. Builds the task dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket.
+1. /auto-pr-reviewer, /auto-qa, /auto-demo on each PR (pdlc-develop offers this hand-off).
 
 ```mermaid
 flowchart TD
+    P["pdlc-prd-prfaq* (grill, then PRFAQ and PRD)"] --> A
     A["pdlc-architecture (grill, then architecture spec or RFC)"] --> B["pdlc-implementation-specs (tasks, dependencies, one spec per task)"]
     B --> C["pdlc-develop (subagents per wave, branch or worktree)"]
     C --> D["PRs: draft / open / stacked on GitHub or Bitbucket"]
@@ -150,7 +152,7 @@ flowchart TD
     D --> G[auto-demo]
 ```
 
-The three skills share a feature manifest (`manifest.yaml`, in a folder you choose) that records where the spec, the task specs, the branches and the PRs are, so each skill can pick up where the last one stopped and a rerun can resume.
+The PDLC skills share a feature manifest (`manifest.yaml`, in a folder you choose) that records where the PRFAQ and PRD, the architecture spec, the task specs, the branches and the PRs are, so each skill can pick up where the last one stopped and a rerun can resume.
 
 ### Per-repo settings
 
@@ -159,6 +161,7 @@ Each PDLC skill ships a `config.sample.yaml` that lists every setting with its o
 - A setting with a value in the repo's file is used without asking.
 - A setting that is unset is asked when a run needs it, and your answer is saved back into that repo's file, so the next run does not ask again.
 - Tell the skill a new preference ("use worktrees from now on") and it updates the file; or edit the file yourself. Paths such as the spec folder or the Confluence parent page are yours to set per repo.
+- The document-writing skills (pdlc-prd-prfaq, pdlc-architecture, pdlc-implementation-specs) also have length limits: `max_words` and `max_pages` per document, and `words_per_page` for estimating pages. A draft over a limit is tightened before you see it, and the final counts are reported.
 - Credentials never go in these files.
 
 ## Standalone skills
