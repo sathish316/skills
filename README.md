@@ -131,6 +131,36 @@ flowchart TD
 3. /code-review
 4. /create-pr
 
+## For features with the PDLC skills (spec to PR)
+
+PDLC stands for product development lifecycle. Three skills take a feature from an idea to reviewed PRs, and hand each PR to the auto-* review skills below.
+
+1. /pdlc-architecture: interviews you one question at a time (in the style of [Matt Pocock's `grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)) until every section of the template is answered, then writes an architecture spec (`references/architecture-spec-template.md`) or an RFC (`references/rfc-template.md`, or your own template) and publishes it to the repo, Confluence, Google Docs, Notion, or another connected place.
+2. /pdlc-implementation-specs: reads that spec (from the repo, Confluence, Google Docs and so on), proposes tasks with dependencies, confirms them with you, then writes one implementation spec per task (`references/implementation-spec-template.md`) to the repo, Confluence, Jira, GitHub Issues, or another connected place.
+3. /pdlc-develop: run from Claude Code. Builds the task dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket.
+4. /auto-pr-reviewer, /auto-qa, /auto-demo on each PR (pdlc-develop offers this hand-off).
+
+```mermaid
+flowchart TD
+    A["pdlc-architecture (grill, then architecture spec or RFC)"] --> B["pdlc-implementation-specs (tasks, dependencies, one spec per task)"]
+    B --> C["pdlc-develop (subagents per wave, branch or worktree)"]
+    C --> D["PRs: draft / open / stacked on GitHub or Bitbucket"]
+    D --> E[auto-pr-reviewer]
+    D --> F[auto-qa]
+    D --> G[auto-demo]
+```
+
+The three skills share a feature manifest (`manifest.yaml`, in a folder you choose) that records where the spec, the task specs, the branches and the PRs are, so each skill can pick up where the last one stopped and a rerun can resume.
+
+### Per-repo settings
+
+Each PDLC skill ships a `config.sample.yaml` that lists every setting with its options and sets no values, so nothing is assumed for you. On first use in a repo, the skill copies it to `.agents/<skill-name>/config.yaml` in that repo. After that:
+
+- A setting with a value in the repo's file is used without asking.
+- A setting that is unset is asked when a run needs it, and your answer is saved back into that repo's file, so the next run does not ask again.
+- Tell the skill a new preference ("use worktrees from now on") and it updates the file; or edit the file yourself. Paths such as the spec folder or the Confluence parent page are yours to set per repo.
+- Credentials never go in these files.
+
 ## Standalone skills
 
 1. pr-reviewer
