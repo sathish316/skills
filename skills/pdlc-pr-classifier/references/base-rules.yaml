@@ -1,0 +1,157 @@
+# pdlc-pr-classifier base rules
+#
+# The basic rule set shipped with the skill. A repo extends or overrides it in
+# .agents/pdlc-pr-classifier/rules.yaml (see rules.sample.yaml). Every rule
+# that matches contributes its level; the highest wins (high > medium > low).
+#
+# Rule fields:
+#   id:          unique id; repo rules can disable or override a base rule by id
+#   level:       low | medium | high
+#   description: why this rule exists (shown in the report)
+#   when:        match conditions; all listed conditions must hold
+#     paths_any:       at least one changed file matches one of these globs
+#     paths_all:       every changed file matches one of these globs
+#     lines_changed_gt / lines_changed_lte: additions + deletions
+#     files_changed_gt / files_changed_lte
+#     from_fork:       true | false
+#     labels_any:      PR has one of these labels
+#     authors_any:     PR author is one of these
+#     signals_any:     judgement conditions checked against the diff; quote the
+#                      lines that triggered them
+#     tests_changed:   true | false (any file matching test_paths changed)
+#   locked:      true means a repo cannot disable or cap this rule
+#
+# Placeholders {thresholds.*} and {test_paths} come from the repo's
+# .agents/pdlc-pr-classifier/config.yaml.
+
+rules:
+  # ---------- self protection ----------
+  - id: classifier-config-changed
+    level: high
+    locked: true
+    description: The PR changes the classifier's own rules or settings, so it could lower its own risk.
+    when:
+      paths_any: [".agents/pdlc-pr-classifier/**"]
+
+  # ---------- high ----------
+  - id: security-sensitive-code
+    level: high
+    description: Authentication, authorization, crypto, secrets, or session handling.
+    when:
+      signals_any:
+        - changes authentication, authorization, or permission checks
+        - changes cryptography, token, session, or secret handling
+        - changes input validation or escaping on an external boundary
+
+  - id: security-sensitive-paths
+    level: high
+    description: Files in places that usually hold security-sensitive code.
+    when:
+      paths_any: ["**/auth/**", "**/security/**", "**/crypto/**", "**/permissions/**", "**/*secret*", "**/*.pem", "**/*.key"]
+
+  - id: data-migration
+    level: high
+    description: Schema changes, migrations, or data backfills are hard to undo.
+    when:
+      paths_any: ["**/migrations/**", "**/migrate/**", "**/*.sql", "**/schema.prisma", "**/alembic/**", "**/db/schema.rb"]
+
+  - id: infra-and-deploy
+    level: high
+    description: Infrastructure, deployment, and CI changes affect every change after them.
+    when:
+      paths_any: [".github/workflows/**", "**/*.tf", "**/terraform/**", "**/k8s/**", "**/helm/**", "**/Dockerfile", "**/docker-compose*.yml", ".gitlab-ci.yml", "bitbucket-pipelines.yml", "Jenkinsfile"]
+
+  - id: public-contract
+    level: high
+    description: Public API or wire-format contracts that other code or teams depend on.
+    when:
+      paths_any: ["**/*.proto", "**/openapi*.y*ml", "**/swagger*.y*ml", "**/*.graphql", "**/schema.graphql"]
+
+  - id: money-and-data-loss
+    level: high
+    description: Payments, billing, or code that deletes user data.
+    when:
+      signals_any:
+        - changes payment, billing, pricing, or refund logic
+        - deletes or overwrites stored user data
+
+  - id: large-change
+    level: high
+    description: Large diffs are hard to review at a high level.
+    when:
+      lines_changed_gt: "{thresholds.high_lines}"
+
+  - id: many-files
+    level: high
+    description: Changes spread over many files.
+    when:
+      files_changed_gt: "{thresholds.high_files}"
+
+  - id: outside-contributor
+    level: high
+    description: PRs from forks run code from outside the team.
+    when:
+      from_fork: true
+
+  - id: major-dependency-bump
+    level: high
+    description: A major version bump or a new runtime dependency.
+    when:
+      signals_any:
+        - bumps a dependency's major version
+        - adds a new runtime dependency
+
+  # ---------- medium ----------
+  - id: behaviour-change
+    level: medium
+    description: Application code changes behaviour.
+    when:
+      signals_any:
+        - changes runtime behaviour of application code
+
+  - id: behaviour-change-without-tests
+    level: medium
+    description: Code changed but no tests did.
+    when:
+      tests_changed: false
+      signals_any:
+        - changes runtime behaviour of application code
+
+  - id: dependencies-changed
+    level: medium
+    description: Dependency manifests or lockfiles changed.
+    when:
+      paths_any: ["**/package.json", "**/package-lock.json", "**/yarn.lock", "**/pnpm-lock.yaml", "**/go.mod", "**/go.sum", "**/requirements*.txt", "**/poetry.lock", "**/Pipfile.lock", "**/Cargo.toml", "**/Cargo.lock", "**/Gemfile.lock", "**/pom.xml", "**/build.gradle*"]
+
+
+  - id: config-change
+    level: medium
+    description: Application configuration or feature-flag defaults changed.
+    when:
+      paths_any: ["**/*.env.example", "**/config/**", "**/*.config.*", "**/settings*.py", "**/application*.y*ml"]
+
+  - id: medium-size
+    level: medium
+    description: Mid-sized change.
+    when:
+      lines_changed_gt: "{thresholds.low_lines}"
+
+  # ---------- low ----------
+  - id: docs-only
+    level: low
+    description: Only documentation changed.
+    when:
+      paths_all: ["**/*.md", "**/*.mdx", "**/*.rst", "**/*.txt", "docs/**", "**/LICENSE*", "**/CHANGELOG*"]
+
+  - id: tests-only
+    level: low
+    description: Only tests changed.
+    when:
+      paths_all: ["{test_paths}"]
+
+  - id: cosmetic-only
+    level: low
+    description: Formatting, comments, typos, or renames with no behaviour change.
+    when:
+      signals_any:
+        - only formatting, comments, spelling, or identifier renames

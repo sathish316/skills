@@ -17,8 +17,8 @@ one task at a time and says so.
 ## Where this fits
 
 ```text
-pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
-(PRFAQ + PRD,       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
+pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo  ->  pdlc-pr-classifier
+(PRFAQ + PRD,       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)              (low / medium / high risk)
  optional)
 ```
 
@@ -225,6 +225,10 @@ For each PR, follow the `handoff` settings:
   the PR's QA section.
 - `auto-demo`: captures what the spec's **Demo notes** describe and writes the
   PR's Demo section.
+
+Then, if `handoff.pdlc_pr_classifier` says so, run `pdlc-pr-classifier` on
+each PR to rate it low, medium, or high risk, using the review and QA results
+as signals.
 
 For stacked PRs, run them bottom of the stack first. These skills each own
 their own section of the PR body, so they can run in any combination.
