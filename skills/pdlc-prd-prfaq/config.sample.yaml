@@ -1,0 +1,95 @@
+# pdlc-prd-prfaq settings: SAMPLE
+#
+# Copy to .agents/pdlc-prd-prfaq/config.yaml in the repo where the feature is
+# built (the skill does this for you on first run). That copy applies only to
+# that repo.
+#
+# Every value here is deliberately unset (null). The skill uses a value only
+# when it is set in the repo copy. For anything unset it asks you, uses your
+# answer, and saves it back into the repo copy so it is not asked again.
+#
+# Never put tokens or passwords in this file.
+
+# Which documents to write. With both, the PRFAQ is written first.
+# options: both | prfaq | prd
+documents: null
+
+templates:
+  # options: default | custom
+  prfaq: null
+  # Only used when prfaq is custom. example: docs/templates/prfaq.md
+  prfaq_custom_path: null
+  # options: default | custom
+  prd: null
+  # Only used when prd is custom. example: docs/templates/prd.md
+  prd_custom_path: null
+
+limits:
+  # Words counted as one page when estimating pages.
+  # options: 300 | 400 | 500 | 600 | (any number)
+  words_per_page: null
+  prfaq:
+    # Most words in the PRFAQ body (appendix excluded).
+    # options: 0 (no limit) | 1000 | 2000 | 3000 | (any number)
+    max_words: null
+    # Most pages in the PRFAQ body (appendix excluded).
+    # options: 0 (no limit) | 2 | 4 | 6 | (any number)
+    max_pages: null
+  prd:
+    # options: 0 (no limit) | 1500 | 3000 | 5000 | (any number)
+    max_words: null
+    # options: 0 (no limit) | 3 | 6 | 10 | (any number)
+    max_pages: null
+
+destination:
+  # Where to publish the PRFAQ (and the PRD, unless prd_type is set).
+  # options: repo | confluence | google-docs | notion | other
+  type: null
+  # Where to publish the PRD if different from the PRFAQ.
+  # options: same | repo | confluence | google-docs | notion | other
+  prd_type: null
+
+  repo:
+    # Folder for the documents. {feature} is replaced by the feature slug.
+    # examples: docs/pdlc/{feature} | docs/product/{feature} | docs/prd
+    dir: null
+    # examples: prfaq.md | {feature}-prfaq.md
+    prfaq_filename: null
+    # examples: prd.md | {feature}-prd.md
+    prd_filename: null
+
+  confluence:
+    # example: https://yourcompany.atlassian.net/wiki
+    site: null
+    # example: PROD
+    space_key: null
+    # Parent page (or folder) to create the documents under: id or title.
+    parent_page_id: null
+    parent_page_title: null
+    # example: [pdlc, prd, prfaq]
+    labels: null
+
+  google-docs:
+    folder_id: null
+    folder_name: null
+
+  notion:
+    parent_page_id: null
+
+  other:
+    # Free text: which connector or tool to use, and where in it.
+    description: null
+
+# When publishing outside the repo, also keep Markdown copies in the repo.
+# options: true | false
+also_keep_repo_copy: null
+
+interview:
+  # options: 0 (no limit, stop when every section is resolved) | any number
+  max_questions: null
+
+manifest:
+  # Folder for the feature manifest shared by the PDLC skills.
+  # Should match the other PDLC skills' manifest.dir in the same repo.
+  # examples: docs/pdlc/{feature} | .agents/pdlc/{feature}
+  dir: null
