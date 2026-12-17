@@ -22,8 +22,8 @@ engineer can work from. Together they are the input to `pdlc-architecture`.
 ## Where this fits
 
 ```text
-pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
-(PRFAQ + PRD)       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
+pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo  ->  pdlc-pr-classifier
+(PRFAQ + PRD)       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)              (low / medium / high risk)
 ```
 
 This step is optional: `pdlc-architecture` can also start from a plain

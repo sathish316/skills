@@ -95,6 +95,9 @@ handoff:
   auto_qa: null
   # options: always | never | ask
   auto_demo: null
+  # Rate each PR low / medium / high risk after the review skills.
+  # options: always | never | ask
+  pdlc_pr_classifier: null
 
 manifest:
   # Folder for the feature manifest shared by the PDLC skills.

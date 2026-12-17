@@ -133,13 +133,14 @@ flowchart TD
 
 ## For features with the PDLC skills (spec to PR)
 
-PDLC stands for product development lifecycle. Four skills take a feature from an idea to reviewed PRs, and hand each PR to the auto-* review skills below.
+PDLC stands for product development lifecycle. Five skills take a feature from an idea to reviewed PRs rated by risk, working with the auto-* review skills below.
 
 1. /pdlc-prd-prfaq (optional): interviews you grill-me style, starting from the customer, then writes an Amazon-style PRFAQ (press release plus FAQ, `references/prfaq-template.md`) and a PRD (`references/prd-template.md`), each kept within the word and page limits you set for the repo, and publishes them to the repo, Confluence, Google Docs, Notion, or another connected place.
 1. /pdlc-architecture: interviews you one question at a time (in the style of [Matt Pocock's `grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)) until every section of the template is answered, then writes an architecture spec (`references/architecture-spec-template.md`) or an RFC (`references/rfc-template.md`, or your own template) and publishes it to the repo, Confluence, Google Docs, Notion, or another connected place.
 1. /pdlc-implementation-specs: reads that spec (from the repo, Confluence, Google Docs and so on), proposes tasks with dependencies, confirms them with you, then writes one implementation spec per task (`references/implementation-spec-template.md`) to the repo, Confluence, Jira, GitHub Issues, or another connected place.
 1. /pdlc-develop: run from Claude Code. Builds the task dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket.
 1. /auto-pr-reviewer, /auto-qa, /auto-demo on each PR (pdlc-develop offers this hand-off).
+1. /pdlc-pr-classifier: rates each PR low risk (ready to merge automatically), medium risk (ready to merge after a high-level review), or high risk (ready to merge after a detailed review), with the rules and evidence behind it, and says when a gate (CI, conflicts, QA, review) makes it not ready. Starts from a basic rule set (`references/base-rules.yaml`) that each repo extends in `.agents/pdlc-pr-classifier/rules.yaml`, and proposes rule changes when you disagree with a rating. It never merges; for low risk it labels and recommends, and turns on the host's auto-merge only if the repo's config opts in. Works on any PR, not only PDLC ones.
 
 ```mermaid
 flowchart TD
@@ -150,9 +151,12 @@ flowchart TD
     D --> E[auto-pr-reviewer]
     D --> F[auto-qa]
     D --> G[auto-demo]
+    E --> H["pdlc-pr-classifier (low / medium / high risk)"]
+    F --> H
+    G --> H
 ```
 
-The PDLC skills share a feature manifest (`manifest.yaml`, in a folder you choose) that records where the PRFAQ and PRD, the architecture spec, the task specs, the branches and the PRs are, so each skill can pick up where the last one stopped and a rerun can resume.
+The PDLC skills share a feature manifest (`manifest.yaml`, in a folder you choose) that records where the PRFAQ and PRD, the architecture spec, the task specs, the branches, the PRs and their risk ratings are, so each skill can pick up where the last one stopped and a rerun can resume.
 
 ### Per-repo settings
 
