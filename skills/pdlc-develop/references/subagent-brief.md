@@ -16,7 +16,7 @@ other tasks at the same time; you are not alone in the repo.
 **You own these files/modules:** <list>
 **Do not change:** <files owned by other tasks, public contracts> If you find you must, stop and report why instead.
 
-**Contracts to honour exactly:** <quoted from the spec>
+**Contracts to honour exactly:** <heading links into the architecture spec, as listed in the implementation spec> Read them before you start.
 
 **Rules:**
 - Implement only this task, following the spec's implementation plan.
