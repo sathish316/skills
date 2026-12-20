@@ -13,7 +13,7 @@ an order the dependencies allow.
 ## Where this fits
 
 ```text
-pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
+pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  pdlc-pr-reviewer / pdlc-qa / pdlc-demo
 (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
 ```
 
@@ -21,7 +21,7 @@ The user runs the skills in this order and passes each one's output (a path
 or URL) to the next.
 
 Each implementation spec carries its own acceptance criteria, QA notes, and
-demo notes, so `auto-qa` and `auto-demo` have something concrete to check and
+demo notes, so `pdlc-qa` and `pdlc-demo` have something concrete to check and
 show once `pdlc-develop` opens the PRs.
 
 ## Settings (per-repo YAML)
@@ -174,8 +174,8 @@ For each task, fill every section. Rules:
 - Acceptance criteria must be checkable by a test or a clear manual step.
 - Give the commands to verify (tests, lint, type check) as they exist in this
   repo.
-- Fill **QA notes** (cases `auto-qa` should run) and **Demo notes** (what
-  `auto-demo` should capture) so the review skills have specific targets.
+- Fill **QA notes** (cases `pdlc-qa` should run) and **Demo notes** (what
+  `pdlc-demo` should capture) so the review skills have specific targets.
 - Note anything the implementer must not change (shared files owned by
   another task, public APIs).
 - If the `technical-writing` or `unslop` skills are available, use them on

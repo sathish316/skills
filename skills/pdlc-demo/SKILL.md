@@ -1,6 +1,6 @@
 ---
-name: auto-demo
-description: Use when asked to add a demo to a pull request — e.g. "demo this PR", "auto-demo", "add screenshots/video of the change to the PR". Captures the real running app (screenshots for static UI changes, short video/GIF for flows and motion, a step-by-step text walkthrough, or a narrated video with slides and a TTS voiceover for Loom or YouTube when asked), hosts the media so it renders in the PR body (or on Loom, YouTube, Google Drive, Dropbox or an Atlassian space when asked), and appends a Demo section to the PR description, keeping what is already there. Complements auto-qa (test evidence) and auto-pr-reviewer (code judgement).
+name: pdlc-demo
+description: Use when asked to add a demo to a pull request — e.g. "demo this PR", "pdlc-demo", "add screenshots/video of the change to the PR". Captures the real running app (screenshots for static UI changes, short video/GIF for flows and motion, a step-by-step text walkthrough, or a narrated video with slides and a TTS voiceover for Loom or YouTube when asked), hosts the media so it renders in the PR body (or on Loom, YouTube, Google Drive, Dropbox or an Atlassian space when asked), and appends a Demo section to the PR description, keeping what is already there. Complements pdlc-qa (test evidence) and pdlc-pr-reviewer (code judgement).
 ---
 
 # Auto Demo
@@ -50,7 +50,7 @@ for what it is.
      text, messages, or output observed while running the app. Label it as
      a text walkthrough, never as a recording.
    - No user-visible change (refactor, internal plumbing) → say so in the
-     Demo section and stop; a demo of nothing is noise. Point to `auto-qa`
+     Demo section and stop; a demo of nothing is noise. Point to `pdlc-qa`
      evidence instead.
 2. **Run the real app.** Start the PR head's code in dev/demo mode with
    seeded or fixture data that makes the change legible (realistic names,
@@ -112,8 +112,8 @@ for what it is.
    - If the description has no demo yet, append a `## Demo` section at the
      end. Do not add markers.
    - If it already has a demo, update that demo in place rather than adding
-     a second one: replace the region between `<!-- auto-demo:start -->` and
-     `<!-- auto-demo:end -->` if those markers are there, otherwise the
+     a second one: replace the region between `<!-- pdlc-demo:start -->` and
+     `<!-- pdlc-demo:end -->` if those markers are there, otherwise the
      existing `## Demo` section (up to the next heading of the same level).
      If there is more than one demo section, stop and ask which to update.
    - When a re-run replaces media that was committed to the branch, remove
@@ -176,7 +176,7 @@ What to notice: <one sentence on the change this shows.>
   or personal information in media, captions, or alt text.
 - Keep the existing PR description exactly as it is and only append or
   update the Demo section; fetch fresh before writing so concurrent edits
-  (human or `auto-qa`) are not clobbered.
+  (human or `pdlc-qa`) are not clobbered.
 - Respect binary-size hygiene: compress, prefer WebM to GIF, ask before
   committing large media to the branch, and clean up superseded demo files
   on re-runs. If the repo forbids committed binaries, use user-attachments
@@ -184,7 +184,7 @@ What to notice: <one sentence on the change this shows.>
 - Alt text on every image; captions that tell the reviewer what to look at,
   not just what the screen is called.
 - Do not merge, approve, or change code as part of demoing. If capturing
-  reveals a bug, report it (and hand off to `auto-qa`/`auto-pr-reviewer`)
+  reveals a bug, report it (and hand off to `pdlc-qa`/`pdlc-pr-reviewer`)
   rather than quietly fixing or hiding it.
 - If tooling/auth blocks uploading or updating the PR body, deliver the
   media files and the exact Demo section text in your reply, and say

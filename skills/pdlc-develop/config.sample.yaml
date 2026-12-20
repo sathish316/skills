@@ -93,11 +93,11 @@ execution:
 # Run the review skills on each PR after it is opened.
 handoff:
   # options: always | never | ask
-  auto_pr_reviewer: null
+  pdlc_pr_reviewer: null
   # options: always | never | ask
-  auto_qa: null
+  pdlc_qa: null
   # options: always | never | ask
-  auto_demo: null
+  pdlc_demo: null
   # When to hand off.
   # options: after-each-spec | after-all-specs
   timing: null

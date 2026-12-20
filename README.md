@@ -133,21 +133,21 @@ flowchart TD
 
 ## For features with the PDLC skills (spec to PR)
 
-PDLC stands for product development lifecycle. Three skills take a feature from an idea to PRs, and hand each PR to the auto-* review skills below. Run them in this order and pass each one's output (a path or URL) to the next.
+PDLC stands for product development lifecycle. Three skills take a feature from an idea to PRs, and hand each PR to the pdlc-pr-reviewer, pdlc-qa and pdlc-demo review skills below. Run them in this order and pass each one's output (a path or URL) to the next.
 
 1. /pdlc-architecture: interviews you one question at a time (in the style of [Matt Pocock's `grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)) until every section of the template is answered, then writes an architecture spec (`references/architecture-spec-template.md`) or an RFC (`references/rfc-template.md`, or your own template) and publishes it to the repo, Confluence, Google Docs, Notion, or another connected place, private to you if you ask.
 1. /pdlc-implementation-specs: reads that spec (from the repo, Confluence, Google Docs and so on), proposes tasks with dependencies, confirms them with you, then writes one implementation spec per task (`references/implementation-spec-template.md`) to the repo, Confluence, Jira, GitHub Issues, or another connected place.
 1. /pdlc-develop: run from Claude Code with the architecture spec and the implementation specs. Builds the task dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket.
-1. /auto-pr-reviewer, /auto-qa, /auto-demo on each PR (pdlc-develop offers this hand-off).
+1. /pdlc-pr-reviewer, /pdlc-qa, /pdlc-demo on each PR (pdlc-develop offers this hand-off).
 
 ```mermaid
 flowchart TD
     A["pdlc-architecture (grill, then architecture spec or RFC)"] --> B["pdlc-implementation-specs (tasks, dependencies, one spec per task)"]
     B --> C["pdlc-develop (subagents per wave, branch or worktree)"]
     C --> D["PRs: draft / open / stacked on GitHub or Bitbucket"]
-    D --> E[auto-pr-reviewer]
-    D --> F[auto-qa]
-    D --> G[auto-demo]
+    D --> E[pdlc-pr-reviewer]
+    D --> F[pdlc-qa]
+    D --> G[pdlc-demo]
 ```
 
 ### Per-repo settings
@@ -174,19 +174,19 @@ Hierarchically rolls up project status from OpenSpec specs → tasks → issues 
 
 Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved. Source: `resources/mattpocock-skills/grill-me/SKILL.md`, from [Matt Pocock's `grill-me` skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md).
 
-4. auto-pr-reviewer
+4. pdlc-pr-reviewer
 
-Fresh-eyes GitHub or Bitbucket PR review that reads the diff plus connected code and tests, checks correctness → safety → load → tests → speed → leanness, and posts one consolidated summary comment plus an inline comment for each finding, each backed by a concrete failing case. On Bitbucket it uses the Atlassian `twg` CLI or Atlassian connector. Loads and evolves repo learnings in `.agents/auto-pr-reviewer/LEARNINGS.md`, carries rejected findings forward instead of re-reporting them, and never approves or merges unless explicitly asked. Inspired by DietrichGebert/ponytail's `ponytail-review` (MIT), rewritten and extended.
+Fresh-eyes GitHub or Bitbucket PR review that reads the diff plus connected code and tests, checks correctness → safety → load → tests → speed → leanness, and posts one consolidated summary comment plus an inline comment for each finding, each backed by a concrete failing case. On Bitbucket it uses the Atlassian `twg` CLI or Atlassian connector. Loads and evolves repo learnings in `.agents/pdlc-pr-reviewer/LEARNINGS.md`, carries rejected findings forward instead of re-reporting them, and never approves or merges unless explicitly asked. Inspired by DietrichGebert/ponytail's `ponytail-review` (MIT), rewritten and extended.
 
-5. auto-qa
+5. pdlc-qa
 
-Derives a test plan from a PR's diff, linked issue, and acceptance criteria, actually runs the relevant tests and exercises the changed behaviour (CLI/API/browser), and records honest pass/fail/blocked/not-tested results in the PR description's QA section between `<!-- auto-qa:start -->` / `<!-- auto-qa:end -->` markers, preserving the rest of the body.
+Derives a test plan from a PR's diff, linked issue, and acceptance criteria, actually runs the relevant tests and exercises the changed behaviour (CLI/API/browser), and records honest pass/fail/blocked/not-tested results in the PR description's QA section between `<!-- pdlc-qa:start -->` / `<!-- pdlc-qa:end -->` markers, preserving the rest of the body.
 
-6. auto-demo
+6. pdlc-demo
 
 Captures the real running app for a PR — screenshots (before/after) for static UI changes, short video/GIF for flows, real terminal output for CLI/API changes, a step-by-step text walkthrough when asked for or when media can't be captured, or a ~60-second narrated video with slides and a TTS voiceover (Kokoro if available) for Loom or YouTube when asked — hosts the media so it renders in the PR body (or on Loom, YouTube, Google Drive, Dropbox or Atlassian when asked), and appends a Demo section to the PR description while keeping the rest, with alt text, captions, and honest labelling of fixture/simulated captures.
 
-Together, auto-pr-reviewer (judge the code), auto-qa (prove it works), and auto-demo (show it working) cover the review side of a PR; each writes only its own review or PR-description section and keeps the rest, so they compose without clobbering each other.
+Together, pdlc-pr-reviewer (judge the code), pdlc-qa (prove it works), and pdlc-demo (show it working) cover the review side of a PR; each writes only its own review or PR-description section and keeps the rest, so they compose without clobbering each other.
 
 # Resources
 

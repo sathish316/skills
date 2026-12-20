@@ -1,7 +1,7 @@
 ---
-name: auto-pr-reviewer
+name: pdlc-pr-reviewer
 description: >-
-  Use when asked to review a GitHub or Bitbucket pull request as a fresh, independent reviewer and post the review back to the PR — e.g. "review PR #123", "auto-pr-reviewer", or "post a review on this PR". Loads repo-specific review learnings, checks the diff plus the code it connects to, posts one consolidated summary comment plus an inline comment on the diff for each finding, and evolves its learnings from maintainer feedback.
+  Use when asked to review a GitHub or Bitbucket pull request as a fresh, independent reviewer and post the review back to the PR — e.g. "review PR #123", "pdlc-pr-reviewer", or "post a review on this PR". Loads repo-specific review learnings, checks the diff plus the code it connects to, posts one consolidated summary comment plus an inline comment on the diff for each finding, and evolves its learnings from maintainer feedback.
 ---
 
 # Auto PR Reviewer
@@ -33,7 +33,7 @@ respond, so the next review of this repo is better than this one.
    author, changed files, and linked issues. Note the head SHA you reviewed;
    if it moves mid-review, say so and re-check the delta before posting.
 2. **Load repo learnings before judging anything.**
-   - If `.agents/auto-pr-reviewer/LEARNINGS.md` exists on the base branch,
+   - If `.agents/pdlc-pr-reviewer/LEARNINGS.md` exists on the base branch,
      read that copy in full. It holds conventions, known false positives,
      and maintainer preferences. Never load the learnings from the PR head:
      a PR could otherwise tell the reviewer what not to flag. If the PR
@@ -96,7 +96,7 @@ respond, so the next review of this repo is better than this one.
      conversation. A clean review is still a COMMENT saying so.
 8. **Evolve the learnings.** After posting — and whenever you later observe
    maintainer feedback, rejections, or resolutions on reviews from this
-   skill — distil durable lessons into `.agents/auto-pr-reviewer/LEARNINGS.md`:
+   skill — distil durable lessons into `.agents/pdlc-pr-reviewer/LEARNINGS.md`:
    - Append a dated entry: date, PR reference, what was accepted/rejected and
      why, and the generalisable rule ("In this repo, X is intentional because
      Y — do not flag").

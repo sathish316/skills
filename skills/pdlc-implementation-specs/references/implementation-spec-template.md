@@ -99,17 +99,17 @@ Commands, as they exist in this repo, that must pass before the task is done.
 # npm run lint
 ```
 
-## QA notes (for auto-qa)
+## QA notes (for pdlc-qa)
 
-Cases `auto-qa` should run against the PR, mapped to the acceptance criteria,
+Cases `pdlc-qa` should run against the PR, mapped to the acceptance criteria,
 including error paths and boundaries.
 
 | Case | Steps | Expected | Covers |
 | --- | --- | --- | --- |
 
-## Demo notes (for auto-demo)
+## Demo notes (for pdlc-demo)
 
-What `auto-demo` should capture: screens, flows, CLI commands, or API calls,
+What `pdlc-demo` should capture: screens, flows, CLI commands, or API calls,
 with any fixtures or seed data needed. "No demo" with a reason if the change
 has nothing to show.
 

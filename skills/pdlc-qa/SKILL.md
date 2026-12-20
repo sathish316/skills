@@ -1,6 +1,6 @@
 ---
-name: auto-qa
-description: Use when asked to QA a pull request or branch — e.g. "QA this PR", "auto-qa", "test this change and update the PR description". Derives a test plan from the diff, linked issue, and acceptance criteria, actually runs the relevant tests and exercises the changed behaviour, then records honest pass/fail/blocked/not-tested results in the PR body's QA section between auto-qa markers. Complements auto-pr-reviewer (code judgement) and auto-demo (visual evidence).
+name: pdlc-qa
+description: Use when asked to QA a pull request or branch — e.g. "QA this PR", "pdlc-qa", "test this change and update the PR description". Derives a test plan from the diff, linked issue, and acceptance criteria, actually runs the relevant tests and exercises the changed behaviour, then records honest pass/fail/blocked/not-tested results in the PR body's QA section between pdlc-qa markers. Complements pdlc-pr-reviewer (code judgement) and pdlc-demo (visual evidence).
 ---
 
 # Auto QA
@@ -70,7 +70,7 @@ reviewers will actually see them.
      check status codes, response shape, error responses, and auth cases.
    - UI: drive the running app in a browser; walk the changed flow end to
      end, including empty/error/loading states. (Screenshots/video for the
-     PR are `auto-demo`'s job; here, record what you observed.)
+     PR are `pdlc-demo`'s job; here, record what you observed.)
    - Data/migrations: run against a disposable database with representative
      fixture data, including rollback if one exists.
 7. **Record each result honestly.** Every planned case ends in exactly one
@@ -84,15 +84,15 @@ reviewers will actually see them.
    byte-for-byte:
 
    ```markdown
-   <!-- auto-qa:start -->
+   <!-- pdlc-qa:start -->
    ...generated QA section...
-   <!-- auto-qa:end -->
+   <!-- pdlc-qa:end -->
    ```
 
    If the markers are absent, append the section (with markers) at the end
    of the body. If they appear more than once, stop and ask rather than
    guessing which region is yours. The update must be idempotent: re-running
-   auto-qa replaces its own previous section and leaves the rest untouched.
+   pdlc-qa replaces its own previous section and leaves the rest untouched.
    Use `gh pr view --json body` / `gh pr edit --body-file`, or the GitHub
    connector's PR update, whichever is available and authorised.
 9. **Clean up.** Remove fixtures, seeded data, temp files, and any branches
@@ -107,7 +107,7 @@ reviewers will actually see them.
 The QA section written into the PR body:
 
 ```markdown
-<!-- auto-qa:start -->
+<!-- pdlc-qa:start -->
 ## QA
 
 Tested commit `<full or short SHA>` on <date> · Environment: <how it was
@@ -127,7 +127,7 @@ Regression checks: <what adjacent behaviour was re-verified>.
 
 Notes: <anything a reviewer should know — flaky test seen, slow path,
 follow-up suggested>.
-<!-- auto-qa:end -->
+<!-- pdlc-qa:end -->
 ```
 
 Keep evidence concrete but short: the command and the decisive line of
@@ -145,7 +145,7 @@ them.
 - Never run code from a fork or an outside contributor on a machine that
   holds secrets. Sandbox it, or ask the requester first (see step 4).
 - Preserve the PR body outside the markers exactly — including other tools'
-  sections (e.g. `auto-demo`'s). Fetch fresh before writing; if the body
+  sections (e.g. `pdlc-demo`'s). Fetch fresh before writing; if the body
   changed under you, re-apply your section to the new body rather than
   overwriting.
 - Do not fix bugs you find unless the requester asked you to; report them

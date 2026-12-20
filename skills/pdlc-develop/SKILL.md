@@ -1,7 +1,7 @@
 ---
 name: pdlc-develop
 description: >-
-  Build step of the PDLC (product development lifecycle) skills, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from .agents/skills/pdlc-develop/config.yaml if present and asks for anything unset. Hands each PR to auto-pr-reviewer, auto-qa and auto-demo.
+  Build step of the PDLC (product development lifecycle) skills, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from .agents/skills/pdlc-develop/config.yaml if present and asks for anything unset. Hands each PR to pdlc-pr-reviewer, pdlc-qa and pdlc-demo.
 ---
 
 # PDLC Develop
@@ -19,7 +19,7 @@ one task at a time and says so.
 ## Where this fits
 
 ```text
-pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
+pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  pdlc-pr-reviewer / pdlc-qa / pdlc-demo
 (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
 ```
 
@@ -135,8 +135,8 @@ Collect every setting below that is unset, and ask them together:
   CLI, or a tool the user already uses (Graphite, git-town, spr).
 - **Wave continuation** (`execution.auto_continue_waves`): start the next
   wave on its own when the current one passes, or ask each time.
-- **Hand-off** (`handoff.*`): which of `auto-pr-reviewer`, `auto-qa`, and
-  `auto-demo` to run on each PR, whether after each spec or after all of them,
+- **Hand-off** (`handoff.*`): which of `pdlc-pr-reviewer`, `pdlc-qa`, and
+  `pdlc-demo` to run on each PR, whether after each spec or after all of them,
   and whether in subagents, inline, or not at all because a remote pipeline
   runs them.
 - **Issue status** (`issue_status.*`), if the specs link to Jira or GitHub
@@ -245,10 +245,10 @@ way those settings say:
 
 The hand-offs:
 
-- `auto-pr-reviewer`: a fresh review of the PR, on GitHub or Bitbucket.
-- `auto-qa`: runs the tests and the spec's **QA notes** and writes results to
+- `pdlc-pr-reviewer`: a fresh review of the PR, on GitHub or Bitbucket.
+- `pdlc-qa`: runs the tests and the spec's **QA notes** and writes results to
   the PR's QA section.
-- `auto-demo`: captures what the spec's **Demo notes** describe and writes the
+- `pdlc-demo`: captures what the spec's **Demo notes** describe and writes the
   PR's Demo section.
 
 For stacked PRs, run them bottom of the stack first. These skills each own

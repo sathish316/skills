@@ -1,5 +1,5 @@
 <!--
-PR body that pdlc-develop writes. auto-qa and auto-demo add their own
+PR body that pdlc-develop writes. pdlc-qa and pdlc-demo add their own
 marker-delimited sections later; leave room for them and do not write inside
 their markers.
 -->
