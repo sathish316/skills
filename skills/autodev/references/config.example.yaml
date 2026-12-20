@@ -31,20 +31,6 @@ blocked_hitl_notification:
 
 name: example-autodev            # shown in the plan and reports
 
-# Optional. Big issues: without this block a big issue is done whole in one run.
-# With it, a run that finds an issue too big proposes a breakdown, asks for approval,
-# then does one part per run (the rest become plan rows).
-big_issues:
-  check: [on_plan, on_run]       # size issues when planning, and check again when one is picked
-  too_big_when:                  # any one of these
-    - it asks for several independent features or apps
-    - it would touch more than one repo
-    - it needs a new framework capability plus the apps that use it
-    - its smallest complete version would not fit one reviewable PR
-  action: propose_breakdown      # no code that run; ordered parts sent for approval
-  ask_via: blocked_hitl_notification
-  linear_sub_issues: false       # true: also create a tracker sub-issue per approved part
-
 schedule:                        # read by whatever scheduler invokes `/autodev run`
   cron: "0 16 * * *"             # every day at 16:00
   timezone: Asia/Kolkata         # IST
