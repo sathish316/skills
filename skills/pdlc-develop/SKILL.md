@@ -1,14 +1,16 @@
 ---
 name: pdlc-develop
 description: >-
-  Build step of the PDLC (product development lifecycle) skills, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from .agents/pdlc-develop/config.yaml if present and asks for anything unset. Hands each PR to auto-pr-reviewer, auto-qa and auto-demo.
+  Build step of the PDLC (product development lifecycle) skills, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from .agents/skills/pdlc-develop/config.yaml if present and asks for anything unset. Hands each PR to auto-pr-reviewer, auto-qa and auto-demo.
 ---
 
 # PDLC Develop
 
-Take one architecture spec and its implementation specs and turn them into
-working, verified code: one branch or worktree per task, built by subagents in
-dependency order, pushed and opened as PRs the way the user wants.
+Take one architecture spec and the implementation specs the user wants
+built, passed as an index page or a list of spec pages or URLs, and turn them
+into working, verified code: one branch or worktree per task, built by
+subagents in dependency order, pushed and opened as PRs the way the user
+wants.
 
 This skill assumes it runs in **Claude Code**, where it can start subagents
 (the Agent / Task tool). If subagents are not available, it runs the same plan
@@ -24,9 +26,6 @@ pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-
 The user runs the skills in this order and passes each one's output (a path
 or URL) to the next.
 
-It builds on the scheduling approach of `implement-tasks-using-subagents` in
-this repo, adding per-repo settings and PR creation.
-
 ## Settings (per-repo YAML)
 
 Settings live in the repo being built, so each repo can have its own
@@ -35,7 +34,7 @@ preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/pdlc-develop/config.yaml` in the target repo. It
+- **Repo config:** `.agents/skills/pdlc-develop/config.yaml` in the target repo. It
   applies only to that repo.
 
 Rules:
@@ -65,8 +64,10 @@ Rules:
 ## Inputs
 
 - The architecture spec (path or URL).
-- The implementation specs: a folder or index file, a list of spec paths or
-  URLs, a Confluence parent page, or a Jira epic. Read external specs through the
+- The implementation specs the user wants built: an index page (a repo
+  `index.md`, a Confluence parent page, a Jira epic, a GitHub tracking issue)
+  or a list of spec files, sub-pages, or URLs. The user may pick only some of
+  the specs in an index. Read external specs through the
   matching connector; if it is not connected, say so and ask the user to
   connect it or paste the specs. If either input is missing, ask for it.
 
@@ -75,7 +76,7 @@ Rules:
 ### 1. Load settings, specs, and the repo state
 
 Load settings as above. Read the architecture spec and every implementation
-spec. For each task record: ID, title, type (AFK/HITL), depends on, owned
+spec that is relevant to this user request. For each task record: ID, title, type (AFK/HITL), depends on, owned
 files, acceptance criteria, verification commands, QA and demo notes.
 
 Check the repo: current branch, uncommitted changes, the base branch
@@ -89,8 +90,17 @@ earlier run, ask whether to resume, restart, or skip that task.
 
 ### 2. Build the dependency graph and waves
 
-- Build the graph from `depends_on`. Stop and report if there is a cycle or a
-  dependency on a task that does not exist.
+- Find each task's dependencies, in this order:
+  1. the index's dependency column, when the specs came with an index;
+  2. each spec's own `Depends on` field;
+  3. when neither has them (for example a plain list of specs or URLs), work
+     the graph out from the specs: which tasks create the files, schemas,
+     contracts, or data that others use. Show the inferred graph and get the
+     user's yes before building on it.
+  If the index and a spec disagree, show both and ask which is right.
+- A dependency on a spec the user did not include: ask whether to add it,
+  treat it as already done (it is merged), or stop.
+- Stop and report if there is a cycle.
 - Wave 1 is every task with no unfinished dependency. Each later wave is the
   tasks whose dependencies are all in earlier waves.
 - Inside a wave, tasks that own the same files, share a migration, or change
@@ -106,7 +116,9 @@ Collect every setting below that is unset, and ask them together:
   a wave really run in parallel). Worktrees are the safer choice for parallel
   waves; with `branch`, parallel tasks still each get their own branch but run
   one at a time.
-- **Worktree location** (`worktree.dir`), if isolation is `worktree`.
+- **Worktree location and tool** (`worktree.dir`, `worktree.tool`), if
+  isolation is `worktree`: worktrunk (`wt`), treehouse, or plain
+  `git worktree`.
 - **Branch naming** (`branch.name_pattern`).
 - **Git host** (`vcs.provider`): `github`, `bitbucket`, or `none` (local
   branches only, no push).
@@ -123,8 +135,13 @@ Collect every setting below that is unset, and ask them together:
   CLI, or a tool the user already uses (Graphite, git-town, spr).
 - **Wave continuation** (`execution.auto_continue_waves`): start the next
   wave on its own when the current one passes, or ask each time.
-- **Hand-off** (`handoff.*`): whether to run `auto-pr-reviewer`, `auto-qa`,
-  and `auto-demo` on each PR.
+- **Hand-off** (`handoff.*`): which of `auto-pr-reviewer`, `auto-qa`, and
+  `auto-demo` to run on each PR, whether after each spec or after all of them,
+  and whether in subagents, inline, or not at all because a remote pipeline
+  runs them.
+- **Issue status** (`issue_status.*`), if the specs link to Jira or GitHub
+  issues: whether to move them to in progress and in review, and the status
+  names to use.
 
 Then show the plan and get the user's yes before starting:
 
@@ -138,7 +155,8 @@ Then show the plan and get the user's yes before starting:
 
 For each task in the wave:
 
-1. Create its branch (and worktree, if used) from the right base:
+1. Create its branch (and worktree, if used, with the tool in
+   `worktree.tool`) from the right base:
    - `independent`: the base branch.
    - `stacked`, one dependency: the dependency's branch, at its latest
      verified commit.
@@ -193,14 +211,39 @@ When a task passes and `pr.mode` is not `none`:
 Read each PR back after creating it and record its URL. Never merge or approve
 a PR; that stays with the user and their reviewers.
 
-### 6. Link the PRs back to the specs
+### 6. Keep the issue tracker in step
 
-If the specs live in Jira, GitHub Issues, or Confluence and the user agrees,
-add each PR's link to its task's issue or page.
+When a spec clearly links to a Jira issue or a GitHub issue (an issue key or
+number in its metadata, or the spec is the issue), and `issue_status.update`
+is `true`:
+
+- When a task's subagent starts, move its issue to the in-progress status
+  (`issue_status.in_progress`).
+- When its PR is created, move the issue to the in-review status
+  (`issue_status.in_review`) and add the PR link to it.
+- In Jira, use the workflow transitions available on the issue; if the
+  configured status is not one of them, ask. For a GitHub issue, set the
+  status field of the GitHub Project it belongs to, or, if it is in no
+  project, apply the configured label.
+
+If the specs live in Confluence, add each PR's link to its task's page when
+the user agrees.
 
 ### 7. Hand off to review, QA, and demo
 
-For each PR, follow the `handoff` settings:
+Run only the hand-offs enabled in the `handoff` settings, and run them the
+way those settings say:
+
+- **When** (`handoff.timing`): `after-each-spec` hands each PR off as soon as
+  it is opened; `after-all-specs` waits until every task has its PR, then
+  hands them all off.
+- **How** (`handoff.execution`): `subagent` runs each hand-off in its own
+  subagent, so reviews run in parallel and stay independent of the code's
+  author; `inline` runs them one at a time in this session; `remote-pipeline`
+  skips them here because a CI pipeline or other remote job runs them on each
+  PR, and the report says so.
+
+The hand-offs:
 
 - `auto-pr-reviewer`: a fresh review of the PR. It is GitHub-first; for
   Bitbucket PRs use `pr-reviewer` instead.
@@ -219,7 +262,7 @@ their own section of the PR body, so they can run in any combination.
 - Verification results per task.
 - What still needs the user: HITL answers, failed tasks, PRs to review and
   merge, and the merge order for a stack.
-- Settings saved to `.agents/pdlc-develop/config.yaml` this run.
+- Settings saved to `.agents/skills/pdlc-develop/config.yaml` this run.
 
 ## Principles
 

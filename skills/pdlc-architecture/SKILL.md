@@ -1,7 +1,7 @@
 ---
 name: pdlc-architecture
 description: >-
-  Architecture step of the PDLC (product development lifecycle) skills. Use when the user wants an architecture spec, tech design, or RFC for something they are about to build, e.g. "pdlc architecture", "write an architecture spec for X", "grill me and write the design". Interviews the user one question at a time (grill-me style) until every section of the chosen template is answered, writes the spec from references/architecture-spec-template.md or references/rfc-template.md, and publishes it to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from .agents/pdlc-architecture/config.yaml if present and asks for anything unset. Its output is the input to pdlc-implementation-specs.
+  Architecture step of the PDLC (product development lifecycle) skills. Use when the user wants an architecture spec, tech design, or RFC for something they are about to build, e.g. "pdlc architecture", "write an architecture spec for X", "grill me and write the design". Interviews the user one question at a time (grill-me style) until every section of the chosen template is answered, writes the spec from references/architecture-spec-template.md or references/rfc-template.md, and publishes it to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from .agents/skills/pdlc-architecture/config.yaml if present and asks for anything unset. Its output is the input to pdlc-implementation-specs.
 ---
 
 # PDLC Architecture
@@ -36,7 +36,7 @@ own preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/pdlc-architecture/config.yaml` in the target repo.
+- **Repo config:** `.agents/skills/pdlc-architecture/config.yaml` in the target repo.
   It applies only to that repo.
 
 Rules:
@@ -199,7 +199,7 @@ right.
 - Where the spec is (path or URL), with its word count, and page count where
   available, against the limits.
 - Key decisions in a few lines, and open questions.
-- Settings saved to `.agents/pdlc-architecture/config.yaml` this run.
+- Settings saved to `.agents/skills/pdlc-architecture/config.yaml` this run.
 - Next step: `pdlc-implementation-specs`, passing this spec's path or URL.
 
 ## Principles
