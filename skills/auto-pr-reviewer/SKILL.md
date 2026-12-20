@@ -1,7 +1,7 @@
 ---
 name: auto-pr-reviewer
 description: >-
-  Use when asked to review a GitHub pull request as a fresh, independent reviewer and post the review back to the PR — e.g. "review PR #123", "auto-pr-reviewer", or "post a review on this PR". Loads repo-specific review learnings, checks the diff plus the code it connects to, posts one COMMENT review with inline findings, and evolves its learnings from maintainer feedback. For a local, provider-neutral first pass without posting or learnings, use code-review or pr-reviewer instead.
+  Use when asked to review a GitHub or Bitbucket pull request as a fresh, independent reviewer and post the review back to the PR — e.g. "review PR #123", "auto-pr-reviewer", or "post a review on this PR". Loads repo-specific review learnings, checks the diff plus the code it connects to, posts one consolidated summary comment plus an inline comment on the diff for each finding, and evolves its learnings from maintainer feedback.
 ---
 
 # Auto PR Reviewer
@@ -16,16 +16,6 @@ code would: understand what the change is for, read the code around it, check
 it in a fixed priority order, and post exactly one review whose findings are
 each backed by a concrete failing case. Then learn from how maintainers
 respond, so the next review of this repo is better than this one.
-
-This skill differs from its neighbours:
-
-- `code-review` — a local, language-agnostic first pass over a file or diff.
-  No PR, no posting, no memory.
-- `pr-reviewer` — provider-neutral (GitHub/Bitbucket, MCP/CLI/local), posting
-  optional. No repo learnings, no fixed verdict format.
-- `auto-pr-reviewer` (this skill) — GitHub-first, always posts one structured
-  COMMENT review (unless told not to), carries rejected findings forward, and
-  maintains `.agents/auto-pr-reviewer/LEARNINGS.md` in the target repo.
 
 ## Inputs
 
@@ -122,6 +112,12 @@ This skill differs from its neighbours:
 
 ## Posting mechanics
 
+Every review has two parts: one consolidated summary comment (verdict,
+counts, off-diff findings, not checked) and one inline comment per finding
+that anchors to a changed line. How they are posted depends on the host.
+
+### GitHub
+
 Preferred: `gh` CLI when authenticated (`gh auth status`).
 
 ```bash
@@ -155,6 +151,47 @@ with the summary body and event `COMMENT`. Do not post findings as separate
 issue comments — that fragments the thread and loses anchoring. If neither
 route can post, deliver the full review text locally and say plainly that
 nothing was posted and why.
+
+### Bitbucket
+
+Bitbucket has no review object that bundles a summary with inline comments,
+so post the summary as one general PR comment and each anchored finding as
+its own inline comment, in one pass. Use, in this order:
+
+1. **Atlassian `twg` CLI** (Teamwork Graph CLI) when installed and signed in
+   (`twg login --product bitbucket` on first use):
+
+   ```bash
+   twg bitbucket pull-requests get <id> --workspace <workspace> --repo <repo>   # title, body, branches, state
+   twg bitbucket pull-requests comment create ...                               # summary and inline comments
+   ```
+
+   Check `twg bitbucket pull-requests --help` and `twg bitbucket
+   pull-requests comment create --help` for the flags this version supports
+   (diff, file path and line for inline comments) before posting. If the
+   installed version cannot post an inline comment, use the connector or
+   REST route for those and say so.
+2. **Atlassian connector (MCP)** when it is connected: use its Bitbucket
+   pull request tools to read the PR, its diff and comments, and to add the
+   summary and inline comments.
+3. **Bitbucket REST API** as a fallback, with credentials from the
+   environment (never ask for a token in chat):
+   - Bitbucket Cloud: read `GET /2.0/repositories/{workspace}/{repo}/pullrequests/{id}`,
+     `.../diff` and `.../comments`; post with
+     `POST /2.0/repositories/{workspace}/{repo}/pullrequests/{id}/comments`,
+     body `{"content": {"raw": "<markdown>"}}` for the summary and
+     `{"content": {"raw": "<finding>"}, "inline": {"path": "src/foo.ts", "to": 42}}`
+     for an inline comment on a new line (`"from"` for a removed line).
+   - Bitbucket Data Center / Server: the same flow on
+     `/rest/api/1.0/projects/{project}/repos/{repo}/pull-requests/{id}/comments`,
+     with an `anchor` (`path`, `line`, `lineType`, `fileType`) for inline
+     comments.
+
+The rules above still hold on Bitbucket: read prior comments first and carry
+rejected findings forward, validate each inline anchor against the diff
+(an off-diff finding goes in the summary), post the summary once, and never
+approve, request changes, decline or merge unless explicitly asked. If no
+route can post, deliver the review text locally and say why.
 
 ## Output format
 
