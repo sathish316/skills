@@ -1,13 +1,13 @@
 # pdlc-architecture settings: SAMPLE
 #
 # Copy to .agents/pdlc-architecture/config.yaml in the repo where the feature
-# is built (the skill does this for you on first run). That copy applies only
-# to that repo.
+# is built (the skill does this for you on first run). That repo config
+# applies only to that repo.
 #
 # Every value here is deliberately unset (null). The skill uses a value only
-# when it is set in the repo copy. For anything unset it asks you, uses your
-# answer, and saves it back into the repo copy so it is not asked again.
-# Change a saved answer by editing the repo copy, or by telling the skill.
+# when it is set in the repo config. For anything unset it asks you, uses your
+# answer, and saves it back into the repo config so it is not asked again.
+# Change a saved answer by editing the repo config, or by telling the skill.
 #
 # Never put tokens or passwords in this file.
 
@@ -20,13 +20,10 @@ template: null
 custom_template_path: null
 
 limits:
-  # Words counted as one page when estimating pages.
-  # options: 300 | 400 | 500 | 600 | (any number)
-  words_per_page: null
   # Most words in the spec body (diagrams, code blocks and appendix excluded).
   # options: 0 (no limit) | 2000 | 4000 | 6000 | (any number)
   max_words: null
-  # Most pages in the spec body.
+  # Most pages in the spec body, checked where the destination gives a page count.
   # options: 0 (no limit) | 4 | 8 | 12 | (any number)
   max_pages: null
 
@@ -35,13 +32,15 @@ destination:
   # options: repo | confluence | google-docs | notion | other
   type: null
 
+  # For destinations outside the repo: keep the doc private to you.
+  # options: true | false
+  private: null
+
   repo:
-    # Folder for the spec. {feature} is replaced by the feature slug.
-    # examples: docs/pdlc/{feature} | docs/architecture | specs/{feature}
+    # Folder for specs. Each spec is named after its feature, so one folder
+    # can hold many. {feature} is replaced by the feature slug.
+    # examples: docs/architecture | docs/pdlc/{feature} | specs
     dir: null
-    # File name inside that folder.
-    # examples: architecture-spec.md | {feature}-architecture.md | rfc.md
-    filename: null
 
   confluence:
     # Confluence site base URL. example: https://yourcompany.atlassian.net/wiki
@@ -68,18 +67,8 @@ destination:
     # example: "Linear document in team ENG"
     description: null
 
-# When publishing outside the repo, also keep a Markdown copy in the repo.
-# options: true | false
-also_keep_repo_copy: null
-
 interview:
   # Upper limit on interview questions before the skill stops and lists what
   # is still open.
   # options: 0 (no limit, stop when every section is resolved) | any number
   max_questions: null
-
-manifest:
-  # Folder for the feature manifest shared by the PDLC skills.
-  # {feature} is replaced by the feature slug.
-  # examples: docs/pdlc/{feature} | .agents/pdlc/{feature}
-  dir: null

@@ -1,7 +1,7 @@
 ---
 name: pdlc-implementation-specs
 description: >-
-  Second step of the PDLC (product development lifecycle) chain. Use when the user has an architecture spec or RFC (from pdlc-architecture, in the repo, Confluence, or Google Docs) and wants it split into tasks with implementation specs, e.g. "pdlc implementation specs", "break this architecture spec into tasks". Proposes a task breakdown with dependencies, confirms it with the user, then writes one implementation spec per task from references/implementation-spec-template.md and publishes them to the repo, Confluence, Jira, or another connected place. Reads per-repo settings from .agents/pdlc-implementation-specs/config.yaml and asks for anything unset. Hands off to pdlc-develop.
+  Implementation step of the PDLC (product development lifecycle) skills. Use when the user has an architecture spec or RFC (from pdlc-architecture, in the repo, Confluence, or Google Docs) and wants it split into tasks with implementation specs, e.g. "pdlc implementation specs", "break this architecture spec into tasks". Proposes a task breakdown with dependencies, confirms it with the user, then writes one implementation spec per task from references/implementation-spec-template.md and publishes them to the repo, Confluence, Jira, or another connected place. Reads per-repo settings from .agents/pdlc-implementation-specs/config.yaml if present and asks for anything unset. Its output is the input to pdlc-develop.
 ---
 
 # PDLC Implementation Specs
@@ -13,10 +13,12 @@ an order the dependencies allow.
 ## Where this fits
 
 ```text
-pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo  ->  pdlc-pr-classifier
-(PRFAQ + PRD,       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)              (low / medium / high risk)
- optional)
+pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
+(architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
 ```
+
+The user runs the skills in this order and passes each one's output (a path
+or URL) to the next.
 
 Each implementation spec carries its own acceptance criteria, QA notes, and
 demo notes, so `auto-qa` and `auto-demo` have something concrete to check and
@@ -30,23 +32,23 @@ own preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo copy:** `.agents/pdlc-implementation-specs/config.yaml` in the target
+- **Repo config:** `.agents/pdlc-implementation-specs/config.yaml` in the target
   repo. It applies only to that repo.
 
 Rules:
 
-1. At the start, read the repo copy. If it does not exist, create it by
+1. At the start, read the repo config. If it does not exist, create it by
    copying the sample unchanged (every value unset), and tell the user in one
    line where it is.
-2. For each setting this run needs: if the repo copy has a value, use it and
+2. For each setting this run needs: if the repo config has a value, use it and
    do not ask. If it is unset (`null`, empty, or missing), ask the user,
    listing the options from the sample. You may say which option you would
    pick and why, but never pick it silently.
-3. Use the answer, and write it back into the repo copy under the same key,
+3. Use the answer, and write it back into the repo config under the same key,
    keeping the file's comments and layout. Tell the user in one line which
    settings were saved.
 4. If the user states a new preference mid-run ("put these in Jira from now
-   on"), update the repo copy the same way. An answer the user marks as a
+   on"), update the repo config the same way. An answer the user marks as a
    one-off is used but not saved.
 5. Ask only for settings this run needs. If the destination is the repo, do
    not ask for Jira settings.
@@ -57,36 +59,36 @@ Rules:
 
 ## Length limits
 
-The YAML sets `limits.max_words` and `limits.max_pages` for each implementation spec (each task's spec is checked on its own), plus
-`limits.words_per_page` to turn words into an estimated page count. `0` means
-no limit for that measure. Ask for them, like any other setting, before
+The YAML sets `limits.max_words` and `limits.max_pages` for each
+implementation spec (each task's spec is checked on its own). `0` means no
+limit for that measure. Ask for them, like any other setting, before
 drafting, because they decide how much detail fits.
 
 - Count words in the body: everything except the template's HTML comments,
   the metadata table, and code blocks. For pages, use the
-  destination's own page count when it gives one; otherwise estimate as words
-  divided by `words_per_page`, rounded up.
+  destination's own page count when it gives one.
 - If a draft is over a limit, tighten it before showing it: cut repetition,
-  hedging, and background the reader does not need; link to the architecture spec instead of repeating it. Keep every required
-  section and every contract, acceptance criterion, and decision.
+  hedging, and background the reader does not need; link to the
+  architecture spec instead of repeating it. Keep every required section and
+  every contract, acceptance criterion, and decision.
 - If it still does not fit, show the user which sections are longest and ask
   whether to raise the limit, cut scope, or move detail to an appendix that
   the limit does not count (and say so in the document).
-- Report the final word count and page estimate against each limit.
+- If the `technical-writing` or `unslop` skills are installed, use them to
+  tighten and clean up each spec.
+- Report the final word count, and the page count where the destination gives
+  one, against each limit.
 
 ## Inputs
 
 One of:
 
-- The feature manifest written by `pdlc-architecture`
-  (`<manifest dir>/manifest.yaml`), which points at the spec wherever it is.
 - A path to an architecture spec or RFC in the repo.
 - A Confluence page, Google Doc, Notion page, or other URL. Read it through
   the matching connector. If that connector is not connected, say so and ask
   the user to connect it or paste the spec.
 
-If no input is given, look for manifests under the `manifest.dir` setting and
-offer the ones found; otherwise ask for the spec.
+If no input is given, ask for the spec.
 
 ## Process
 
@@ -201,40 +203,40 @@ any unset settings of the chosen destination.
 - **google-docs** / **notion** / **other**: one doc or page per task in the
   configured folder or parent.
 
+For a destination outside the repo:
+
+- **Location:** if the user gave a parent path (a Confluence parent page or
+  folder, a Jira project or epic, a Drive folder, a Notion parent), in the
+  request or in the settings, create the items there. Otherwise ask, and check
+  it exists.
+- **Privacy:** use `destination.private`. If it is unset, ask whether the
+  specs should be private (visible only to the user) or shared like other
+  items in that location. If private, take the steps the destination needs (a
+  Confluence page restriction, an unshared Google Doc, a private Notion page; a
+  Jira or GitHub issue usually cannot be made private to one person, so say so
+  and offer a different destination). Check it took effect after creating.
+
 Creating pages or issues outside the repo is a write others can see: show the
-destination and the number of items to create, and get the user's yes first.
+destination, who will be able to see the items, and the number of items to
+create, and get the user's yes first.
 Updating items this skill already created for the same feature also gets a
 yes. After publishing, read back each item (or a sample when there are many)
 and record its path, URL, or key.
 
-### 6. Record and hand off
+### 6. Report
 
-Update the feature manifest (create it if this feature has none yet). Add:
+Every spec carries its own ID, `Depends on`, and `Blocks` in its metadata
+table, and the index (the repo `index.md`, the Confluence parent page, or the
+Jira epic) lists every task with its dependencies, so `pdlc-develop` can
+rebuild the graph from the specs alone.
 
-```yaml
-implementation_specs:
-  template: default | custom
-  destination: repo | confluence | jira | github-issues | google-docs | notion | other
-  index: <path or URL of the index / parent page / epic>
-  tasks:
-    - id: T01
-      title: <title>
-      type: AFK | HITL
-      depends_on: []
-      owns: [<paths or modules>]
-      ref: <path, URL, or issue key>
-      status: planned
-```
-
-Keep `pdlc-architecture`'s section as it is.
-
-Report:
 
 - Number of tasks and waves, with the table.
 - Where the specs are, and any spec over its word or page limit.
 - Requirements no task covers, and open questions carried into HITL tasks.
 - Settings saved to `.agents/pdlc-implementation-specs/config.yaml` this run.
-- Next step: `pdlc-develop` with the manifest as input.
+- Next step: `pdlc-develop`, passing the architecture spec and the index (or
+  the list of spec paths or URLs).
 
 ## Principles
 
