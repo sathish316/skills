@@ -1,7 +1,7 @@
 ---
 name: pdlc-develop
 description: >-
-  Third step of the PDLC (product development lifecycle) chain, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from .agents/pdlc-develop/config.yaml and asks for anything unset. Hands each PR to auto-pr-reviewer, auto-qa and auto-demo.
+  Build step of the PDLC (product development lifecycle) skills, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from .agents/pdlc-develop/config.yaml if present and asks for anything unset. Hands each PR to auto-pr-reviewer, auto-qa and auto-demo.
 ---
 
 # PDLC Develop
@@ -17,13 +17,15 @@ one task at a time and says so.
 ## Where this fits
 
 ```text
-pdlc-prd-prfaq  ->  pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo  ->  pdlc-pr-classifier
-(PRFAQ + PRD,       (architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)              (low / medium / high risk)
- optional)
+pdlc-architecture  ->  pdlc-implementation-specs  ->  pdlc-develop  ->  auto-pr-reviewer / auto-qa / auto-demo
+(architecture spec)    (tasks + implementation specs)  (branches, worktrees, PRs)   (review, prove, show each PR)
 ```
 
+The user runs the skills in this order and passes each one's output (a path
+or URL) to the next.
+
 It builds on the scheduling approach of `implement-tasks-using-subagents` in
-this repo, adding the PDLC manifest, per-repo settings, and PR creation.
+this repo, adding per-repo settings and PR creation.
 
 ## Settings (per-repo YAML)
 
@@ -33,23 +35,23 @@ preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo copy:** `.agents/pdlc-develop/config.yaml` in the target repo. It
+- **Repo config:** `.agents/pdlc-develop/config.yaml` in the target repo. It
   applies only to that repo.
 
 Rules:
 
-1. At the start, read the repo copy. If it does not exist, create it by
+1. At the start, read the repo config. If it does not exist, create it by
    copying the sample unchanged (every value unset), and tell the user in one
    line where it is.
-2. For each setting this run needs: if the repo copy has a value, use it and
+2. For each setting this run needs: if the repo config has a value, use it and
    do not ask. If it is unset (`null`, empty, or missing), ask the user,
    listing the options from the sample. You may say which option you would
    pick and why, but never pick it silently.
-3. Use the answer, and write it back into the repo copy under the same key,
+3. Use the answer, and write it back into the repo config under the same key,
    keeping the file's comments and layout. Tell the user in one line which
    settings were saved.
 4. If the user states a new preference mid-run ("use worktrees from now on"),
-   update the repo copy the same way. An answer marked as a one-off ("just for
+   update the repo config the same way. An answer marked as a one-off ("just for
    this feature") is used but not saved.
 5. Ask only for settings this run needs. If `pr.mode` is `none`, do not ask
    about PR provider details.
@@ -62,13 +64,11 @@ Rules:
 
 ## Inputs
 
-- The feature manifest (`<manifest dir>/manifest.yaml`) from the earlier PDLC
-  skills. Preferred, because it lists every task, its dependencies, and where
-  each spec lives.
-- Or: an architecture spec plus a folder or list of implementation specs, a
-  Confluence parent page, or a Jira epic. Read external specs through the
+- The architecture spec (path or URL).
+- The implementation specs: a folder or index file, a list of spec paths or
+  URLs, a Confluence parent page, or a Jira epic. Read external specs through the
   matching connector; if it is not connected, say so and ask the user to
-  connect it or paste the specs.
+  connect it or paste the specs. If either input is missing, ask for it.
 
 ## Process
 
@@ -84,8 +84,8 @@ option), and that the git host remote exists. If the working tree is dirty,
 stop and ask what to do with the changes. Never stash or discard them on your
 own.
 
-Skip tasks the manifest already marks `done`. For tasks marked `in-progress`
-with an existing branch, ask whether to resume, restart, or skip.
+If a task's branch (by `branch.name_pattern`) or PR already exists from an
+earlier run, ask whether to resume, restart, or skip that task.
 
 ### 2. Build the dependency graph and waves
 
@@ -193,27 +193,10 @@ When a task passes and `pr.mode` is not `none`:
 Read each PR back after creating it and record its URL. Never merge or approve
 a PR; that stays with the user and their reviewers.
 
-### 6. Update the manifest
+### 6. Link the PRs back to the specs
 
-After each task, update the feature manifest so a rerun can resume:
-
-```yaml
-develop:
-  isolation: branch | worktree
-  pr_mode: none | draft | open
-  pr_strategy: independent | stacked
-  tasks:
-    T01:
-      status: done | in-progress | blocked | skipped
-      branch: <branch>
-      worktree: <path or null>
-      base: <branch the work started from>
-      pr: <URL or null>
-      verified: <commands run and result>
-```
-
-Keep the other skills' sections as they are. If the specs live in Jira or
-GitHub Issues and the user agrees, add the PR link to each issue.
+If the specs live in Jira, GitHub Issues, or Confluence and the user agrees,
+add each PR's link to its task's issue or page.
 
 ### 7. Hand off to review, QA, and demo
 
@@ -225,10 +208,6 @@ For each PR, follow the `handoff` settings:
   the PR's QA section.
 - `auto-demo`: captures what the spec's **Demo notes** describe and writes the
   PR's Demo section.
-
-Then, if `handoff.pdlc_pr_classifier` says so, run `pdlc-pr-classifier` on
-each PR to rate it low, medium, or high risk, using the review and QA results
-as signals.
 
 For stacked PRs, run them bottom of the stack first. These skills each own
 their own section of the PR body, so they can run in any combination.

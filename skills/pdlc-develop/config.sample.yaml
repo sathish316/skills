@@ -4,7 +4,7 @@
 # does this for you on first run). That copy applies only to that repo.
 #
 # Every value here is deliberately unset (null). The skill uses a value only
-# when it is set in the repo copy. For anything unset it asks you (all at
+# when it is set in the repo config. For anything unset it asks you (all at
 # once, before building), uses your answer, and saves it back into the repo
 # copy so it is not asked again.
 #
@@ -95,12 +95,4 @@ handoff:
   auto_qa: null
   # options: always | never | ask
   auto_demo: null
-  # Rate each PR low / medium / high risk after the review skills.
-  # options: always | never | ask
-  pdlc_pr_classifier: null
 
-manifest:
-  # Folder for the feature manifest shared by the PDLC skills.
-  # Should match the other PDLC skills' manifest.dir in the same repo.
-  # examples: docs/pdlc/{feature} | .agents/pdlc/{feature}
-  dir: null
