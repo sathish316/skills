@@ -1,6 +1,6 @@
 # pdlc-implementation-specs settings: SAMPLE
 #
-# Copy to .agents/pdlc-implementation-specs/config.yaml in the repo where the
+# Copy to .agents/skills/pdlc-implementation-specs/config.yaml in the repo where the
 # feature is built (the skill does this for you on first run). That copy
 # applies only to that repo.
 #
@@ -44,8 +44,9 @@ destination:
   private: null
 
   repo:
-    # Folder for the specs. {feature} is replaced by the feature slug.
-    # examples: docs/pdlc/{feature}/specs | docs/issues/{feature} | specs/{feature}/tasks
+    # Parent folder for specs. Each feature gets its own folder inside it
+    # (<dir>/<feature-slug>/) with one file per task and an index.md.
+    # examples: docs/implementation-specs | docs/issues | specs
     dir: null
     # File name per task. {id} and {slug} are replaced.
     # examples: {id}-{slug}.md | {slug}.md
