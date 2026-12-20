@@ -1,0 +1,66 @@
+# autodev config — example values only. Copy, rename and fill in your own.
+# Run once:   /autodev run path/to/config.yaml
+# Plan only:  /autodev plan path/to/config.yaml
+
+name: example-autodev            # shown in the plan and reports
+job_tag: example-autodev         # marks everything this job creates
+
+schedule:                        # read by whatever scheduler invokes `/autodev run`
+  cron: "0 16 * * *"             # every day at 16:00
+  timezone: Europe/Berlin
+  weekends: true                 # false skips Saturday and Sunday
+  issues_per_run: 1              # always 1; big issues are still one run each
+
+# 1. Project management tool: linear | jira | github
+project_management:
+  tool: linear
+  # 2. Project URLs, each mapped to the repos its issues can land in
+  projects:
+    - name: Example Framework
+      url: https://linear.app/example-org/project/example-framework-000000000001
+      repos: [example-org/example-framework]
+    - name: Example Apps
+      url: https://linear.app/example-org/project/example-apps-000000000002
+      repos: [example-org/example-apps, example-org/example-framework]
+  # 3. Which issues: all open issues, or only those with a tag
+  selection:
+    mode: all                    # all | tag
+    # 4. Tag, required when mode is tag
+    tag: ""                      # e.g. autodev-ready
+  # Status names in the tool, set at each point of a run
+  status_flow:
+    on_start: In Progress
+    on_pr: In Review
+    on_merge: Done               # set when a run finds the PR merged; "" to leave it
+
+# 5. GitHub projects (repos) the runs may change
+github:
+  repos:
+    - repo: example-org/example-framework
+      base_branch: develop       # PRs target this branch
+    - repo: example-org/example-apps
+      base_branch: develop
+  branch_prefix: autodev/        # feature branch = <prefix><issue-key>-<slug>
+  # 6. GitHub done tag: label put on every PR a run opens
+  done_label: example-autodev-done
+  pr_labels: [example-autodev, example-autodev-done]   # must include stall.label
+
+stall:
+  label: example-autodev         # PRs counted for the stall check
+  max_open_prs: 10               # stall when more than this many are open
+  scope: all_repos               # all_repos | per_repo
+
+non_code:                        # issues that aren't code get a next-steps doc
+  output: repo_pr                # repo_pr (doc committed and PR'd) | folder
+  doc_dir: docs/next-steps       # in the repo for repo_pr, or a local path for folder
+
+# 7. Todoist project for test reminders
+todoist:
+  project: Example Inbox
+  section: ""                    # optional
+  # 8. Todoist done tag: label on every reminder a run adds
+  labels: [example-autodev]
+  due: today                     # Todoist due string
+
+plan:
+  path: ./autodev-plan.md        # where the ordered plan lives
