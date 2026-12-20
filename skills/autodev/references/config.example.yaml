@@ -41,7 +41,7 @@ github:
     - repo: example-org/example-apps
       base_branch: develop
   branch_prefix: autodev/        # feature branch = <prefix><issue-key>-<slug>
-  # 6. GitHub done tag: label put on every PR a run opens
+  # 6. GitHub done tag: label a run adds to its PR once it has finished the work
   done_label: example-autodev-done
   pr_labels: [example-autodev, example-autodev-done]   # must include stall.label
 

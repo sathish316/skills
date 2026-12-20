@@ -31,7 +31,8 @@ YAML; see [references/config.example.yaml](references/config.example.yaml) for e
    - **code**: can be built and tested from a repo.
    - **non-code**: a decision, purchase, account, domain, research or roadmap/umbrella item. Its run produces a next-steps markdown doc instead of code (see `non_code`).
    - **verify**: the feature looks already present in code. Its run confirms that and asks the user to close it.
-   - **needs-input**: the issue itself says to confirm something with the user first (e.g. "confirm the app"). Record the question in the row.
+   - **needs-input**: the issue itself says to confirm something with the user first (e.g. "confirm the app"). Record the question in the row and in Open questions; it gets no date until answered.
+   - **ask-on-day**: the user has said they'll give the missing details when the issue comes up. It keeps its place and date in the order, and its run asks then (see step 6).
 4. Order, highest first:
    1. Issues already In Progress (finish what's started).
    2. Dependencies before dependents: framework before apps that use it, parent capability before features on it, explicit "blocked by" relations.
@@ -50,7 +51,7 @@ Generated: YYYY-MM-DD · Source: <projects> · Open issues: N
 | 1 | 2026-01-05 | [EX-12](url) | Fix weekly limit | Example CLI | example-org/example-cli | code | — | pending | | In Progress already |
 ```
 
-   `Target date` assumes one row per scheduled day from today; it is informational only, since stalls and skips shift it. `Status` is one of `pending`, `in-progress`, `pr-open`, `doc-pr-open`, `verified`, `waiting-input`, `skipped`, `done`.
+   `Target date` assumes one row per scheduled day from today; it is informational only, since stalls and skips shift it. An ask-on-day row shares the next row's date, since asking doesn't use up the day. `Status` is one of `pending`, `in-progress`, `pr-open`, `doc-pr-open`, `verified`, `waiting-input`, `skipped`, `done`.
 7. Add an **Open questions** section for every `needs-input` row and every `TODO` repo.
 
 On a refresh, keep existing rows' statuses and PR links, append new issues in their ordered place, and mark rows whose issue was closed elsewhere as `done`.
@@ -70,7 +71,7 @@ Do these in order. Stop at the first step that ends the run, and always finish w
    - **code**: in the mapped repo, fetch `base_branch`, create `branch_prefix<issue-key>-<slug>`. Read the repo's `AGENTS.md`/`CLAUDE.md`/`README.md` and follow its rules (tests, versioning, changelog). Implement the whole issue in this run, even when big: build the smallest complete version of everything the issue asks for and list anything left out in the PR. Run the repo's tests and linters; fix failures. Commit with the issue key in the subject.
    - **non-code**: write `<non_code.doc_dir>/<issue-key>-<slug>.md` in the mapped repo using [references/next-steps-template.md](references/next-steps-template.md): context, options with trade-offs, a recommended path, concrete next steps for the user (and which could later become code issues), open questions. Commit it on the same kind of branch. With `non_code.output: folder`, write the doc to that folder instead, skip the PR in step 7, and mark the row `done` once the reminder is added.
    - **verify**: confirm the feature exists (file, command, test). If it does, no branch or PR: note the evidence in the row (`verified`) and go to step 8 with a "confirm and close" reminder. If it doesn't, treat the row as **code**.
-   - **needs-input** without an answer: set the row to `waiting-input`, add a Todoist reminder with the question (step 8), revert the issue status to what it was, then pick the next row (back to step 4) so the day isn't lost.
+   - **needs-input** without an answer, or **ask-on-day**: set the row to `waiting-input`, add a Todoist reminder with the question (step 8), revert the issue status to what it was, then pick the next row (back to step 4) so the day isn't lost. Once the user answers, a later `plan` refresh turns the row back into code or non-code.
 7. **PR**: push and open a PR against `base_branch` with title `<issue-key>: <issue title>`, body from [references/pr-template.md](references/pr-template.md) (issue link, what changed, how to test, what's left out), and labels `github.pr_labels` (must include `stall.label`). Create missing labels in the repo first. Link the PR on the issue (comment or attachment). Set the issue to `project_management.status_flow.on_pr`. Mark the row `pr-open` or `doc-pr-open` with the PR link.
 8. **Reminder**: add one Todoist task in `todoist.project` (and `todoist.section` if set) with labels `todoist.labels`, due `todoist.due` (default today), titled `Test <issue-key>: <short title>` (or `Review next steps for <key>` / `Confirm <key> is done` / `Answer: <question>`). Description: PR link, branch, exact steps to test (commands to run, what to click, expected result), and anything the run could not check. Never put secrets in it.
 9. **Report**: write the plan file back, then report in one short message: what was done (issue, PR, reminder), or why it stalled/stopped, open-PR count vs limit, and the next row.
