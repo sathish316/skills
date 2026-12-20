@@ -139,6 +139,7 @@ PDLC stands for product development lifecycle. Three skills take a feature from 
 1. /pdlc-implementation-specs: reads that spec (from the repo, Confluence, Google Docs and so on), proposes tasks with dependencies, confirms them with you, then writes one implementation spec per task (`references/implementation-spec-template.md`) to the repo, Confluence, Jira, GitHub Issues, or another connected place.
 1. /pdlc-develop: run from Claude Code with the architecture spec and the implementation specs. Builds the task dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket.
 1. /auto-pr-reviewer, /auto-qa, /auto-demo on each PR (pdlc-develop offers this hand-off).
+1. /pdlc-pr-classifier (optional, works on any PR): rates each PR low risk (ready to merge automatically), medium risk (ready to merge after a high-level review), or high risk (ready to merge after a detailed review), with the rules and evidence behind it, and says when a gate (CI, conflicts, QA, review) makes it not ready. Starts from a basic rule set (`references/base-rules.yaml`) that each repo extends in `.agents/pdlc-pr-classifier/rules.yaml`, and proposes rule changes when you disagree with a rating. It never merges; for low risk it labels and recommends, and turns on the host's auto-merge only if the repo config opts in.
 
 ```mermaid
 flowchart TD
@@ -148,6 +149,9 @@ flowchart TD
     D --> E[auto-pr-reviewer]
     D --> F[auto-qa]
     D --> G[auto-demo]
+    E --> H["pdlc-pr-classifier* (low / medium / high risk)"]
+    F --> H
+    G --> H
 ```
 
 ### Per-repo settings
