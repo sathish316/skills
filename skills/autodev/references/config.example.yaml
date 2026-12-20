@@ -1,0 +1,82 @@
+# autodev config — example values only. Copy, rename and fill in your own.
+# Run once:   /autodev run path/to/config.yaml
+# Plan only:  /autodev plan path/to/config.yaml
+
+# How you hear that a PR is done and ready for you to review or test.
+done_hitl_notification:
+  type: todo_list                # todo_list | issue_lane
+  todo_list:                     # used when type is todo_list
+    tool: todoist                # the todo list app, e.g. todoist or trello
+    project: Example Inbox       # 7. project, list or board to add the task to
+    task: "Review/test {issue_key}: {issue_title}"   # task title; the body says what to review/test and links the PR
+    labels: [autodev-duet]       # 8. done tag: labels or tags on the task (optional)
+  issue_lane:                    # used when type is issue_lane
+    tool: jira                   # jira | github-issues | linear
+    status: Ready for Review     # lane or status that means "PR done, needs you"
+
+# How you're asked when an issue is blocked on your answers.
+blocked_hitl_notification:
+  type: issue_lane               # todo_list | issue_lane
+  todo_list:
+    tool: todoist
+    project: Example Inbox
+    task: "Answer questions on {issue_key}: {issue_title}"
+    labels: [autodev-duet]
+  issue_lane:
+    tool: jira                   # jira | github-issues | linear
+    status: Blocked              # lane or status that means "waiting on you"; the questions go in a comment
+
+name: example-autodev            # shown in the plan and reports
+
+schedule:                        # read by whatever scheduler invokes `/autodev run`
+  cron: "0 16 * * *"             # every day at 16:00
+  timezone: Asia/Kolkata         # IST
+  weekends: true                 # false skips Saturday and Sunday
+  issues_per_run: 1              # always 1; big issues are still one run each
+
+# 1. Project management tool: jira | github-issues | linear
+project_management:
+  tool: jira
+  # 2. Project URLs, each mapped to the repos its issues can land in (a list; add more as needed)
+  projects:
+    - name: Example Project
+      url: https://example.atlassian.net/jira/software/projects/EX/boards/1
+      repos: [example-org/example-app]
+  # 3. Which issues: all open issues, or only those with a tag
+  selection:
+    mode: all                    # all | tag
+    # 4. Tag, required when mode is tag
+    tag: ""                      # e.g. autodev-ready
+    # Only issues assigned to, or created by, this user; "" for anyone.
+    # Use these when several people share the projects.
+    assignee: ""                 # e.g. dev@example.com
+    created_by: ""               # e.g. dev@example.com
+  # Status names in the tool, set at each point of a run
+  status_flow:
+    on_start: In Progress
+    on_pr: In Review             # used when done_hitl_notification.type is todo_list
+    on_merge: Done               # set when a run finds the PR merged; "" to leave it
+
+# 5. Code repos the runs may change: GitHub or Bitbucket (a list; add more as needed)
+code_hosting:
+  repos:
+    - host: github               # github | bitbucket
+      repo: example-org/example-app
+      base_branch: develop       # PRs target this branch
+  branch_prefix: autodev/        # feature branch = <prefix><issue-key>-<slug>
+  # 6. Done tag: label on every PR a run opens, by the agent that runs it:
+  #    autodev-duet | autodev-muse | autodev-claude.
+  #    GitHub: a PR label. Bitbucket has no PR labels, so it goes in the title as [autodev-duet].
+  pr_label: autodev-duet
+
+stall:
+  max_open_prs: 10               # stall when more than this many PRs with pr_label are open
+  scope: all_repos               # all_repos | per_repo
+
+# Where the dependency-ordered plan lives. Ask the user when this isn't clear.
+ordered_execution_plan:
+  plan_location: repo            # repo | confluence-doc | linear-doc | jira-dependency-plan | linear-dependency-plan
+  # repo: <owner/repo>:<path>; confluence-doc / linear-doc: the document's name or URL;
+  # jira-dependency-plan: the epic or root issue whose links hold the order;
+  # linear-dependency-plan: the issue whose sub-issues and relations hold the order
+  plan_details: example-org/example-app:docs/autodev-plan.md
