@@ -174,6 +174,20 @@ Hierarchically rolls up project status from OpenSpec specs → tasks → issues 
 
 Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved. Source: `resources/mattpocock-skills/grill-me/SKILL.md`, from [Matt Pocock's `grill-me` skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md).
 
+4. auto-pr-reviewer
+
+Fresh-eyes GitHub or Bitbucket PR review that reads the diff plus connected code and tests, checks correctness → safety → load → tests → speed → leanness, and posts one consolidated summary comment plus an inline comment for each finding, each backed by a concrete failing case. On Bitbucket it uses the Atlassian `twg` CLI or Atlassian connector. Loads and evolves repo learnings in `.agents/auto-pr-reviewer/LEARNINGS.md`, carries rejected findings forward instead of re-reporting them, and never approves or merges unless explicitly asked. Inspired by DietrichGebert/ponytail's `ponytail-review` (MIT), rewritten and extended.
+
+5. auto-qa
+
+Derives a test plan from a PR's diff, linked issue, and acceptance criteria, actually runs the relevant tests and exercises the changed behaviour (CLI/API/browser), and records honest pass/fail/blocked/not-tested results in the PR description's QA section between `<!-- auto-qa:start -->` / `<!-- auto-qa:end -->` markers, preserving the rest of the body.
+
+6. auto-demo
+
+Captures the real running app for a PR — screenshots (before/after) for static UI changes, short video/GIF for flows, real terminal output for CLI/API changes, a step-by-step text walkthrough when asked for or when media can't be captured, or a ~60-second narrated video with slides and a TTS voiceover (Kokoro if available) for Loom or YouTube when asked — hosts the media so it renders in the PR body (or on Loom, YouTube, Google Drive, Dropbox or Atlassian when asked), and appends a Demo section to the PR description while keeping the rest, with alt text, captions, and honest labelling of fixture/simulated captures.
+
+Together, auto-pr-reviewer (judge the code), auto-qa (prove it works), and auto-demo (show it working) cover the review side of a PR; each writes only its own review or PR-description section and keeps the rest, so they compose without clobbering each other.
+
 # Resources
 
 Other similar skills resources:
