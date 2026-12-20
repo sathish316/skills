@@ -147,7 +147,7 @@ Get relentlessly interviewed about a plan or design until every branch of the de
 
 4. auto-pr-reviewer
 
-Fresh-eyes GitHub PR review that reads the diff plus connected code and tests, checks correctness → safety → load → tests → speed → leanness, and posts one COMMENT review with inline findings, each backed by a concrete failing case. Loads and evolves repo learnings in `.agents/auto-pr-reviewer/LEARNINGS.md`, carries rejected findings forward instead of re-reporting them, and never approves or merges unless explicitly asked. Inspired by DietrichGebert/ponytail's `ponytail-review` (MIT), rewritten and extended.
+Fresh-eyes GitHub or Bitbucket PR review that reads the diff plus connected code and tests, checks correctness → safety → load → tests → speed → leanness, and posts one consolidated summary comment plus an inline comment for each finding, each backed by a concrete failing case. On Bitbucket it uses the Atlassian `twg` CLI or Atlassian connector. Loads and evolves repo learnings in `.agents/auto-pr-reviewer/LEARNINGS.md`, carries rejected findings forward instead of re-reporting them, and never approves or merges unless explicitly asked. Inspired by DietrichGebert/ponytail's `ponytail-review` (MIT), rewritten and extended.
 
 5. auto-qa
 
