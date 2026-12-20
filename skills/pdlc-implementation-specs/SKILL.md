@@ -108,7 +108,8 @@ Split the work into tasks. Each task should be:
 
 - **Independently understandable and verifiable**: it has its own acceptance
   criteria and its own test signal.
-- **Small**: about half a day or less for one agent (or the size in
+- **Small**: about half a day or less for one agent or human to implement
+  and test (or the size in
   `breakdown.max_task_size`). Split bigger ones.
 - **Owned**: it names the files or modules it will change, so parallel work
   does not collide.
@@ -168,9 +169,10 @@ the template from the `template` setting:
 
 For each task, fill every section. Rules:
 
-- Link back to the exact architecture spec sections the task implements, and
-  quote the contract it must honour (signatures, schemas, events) rather than
-  paraphrasing it.
+- Link to the architecture spec sections the task implements and the
+  contracts it must honour, mostly with heading links (for example
+  `architecture.md#74-interfaces-and-contracts`). Do not repeat any text from
+  the architecture spec; the implementer follows the links.
 - Acceptance criteria must be checkable by a test or a clear manual step.
 - Give the commands to verify (tests, lint, type check) as they exist in this
   repo.
@@ -188,20 +190,28 @@ external destinations whose connector is connected in this session
 (Confluence, Jira, GitHub Issues, Google Docs, Notion, or other). Then ask for
 any unset settings of the chosen destination.
 
-- **repo**: one Markdown file per task in `destination.repo.dir`, named by
-  `destination.repo.filename`, plus an `index.md` with the table and graph.
-- **confluence**: a parent page for the feature under the configured parent,
-  then one child page per task (or one page with all tasks, per
-  `destination.confluence.layout`). Link pages to their dependencies.
-- **jira**: one issue per task in the configured project and issue type,
-  under the configured epic (or a new epic if `create_epic` is `true`). Put
-  the spec where `spec_in` says (description, attachment, or a link to a
+All of a feature's specs go in one place, with an index table (ID, title,
+type, depends on, link) of every task, so the user can hand that one location
+to `pdlc-develop`:
+
+- **repo**: one folder for the feature, `<destination.repo.dir>/<feature-slug>/`,
+  with one Markdown file per task named by `destination.repo.filename`, and
+  an `index.md` with the index table and the dependency graph.
+- **confluence**: one parent page for the feature under the configured
+  parent, holding the index table, with one child page per task (or every
+  task on that one page, per `destination.confluence.layout`).
+- **jira**: one epic for the feature (the configured one, or a new epic if
+  `create_epic` is `true`) with the index table in its description, and one
+  issue per task under it in the configured project and issue type. Put each
+  spec where `spec_in` says (description, attachment, or a link to a
   Confluence page). Add "blocks" / "is blocked by" links for dependencies
   when `link_dependencies` is `true`.
-- **github-issues**: one issue per task in the configured repo with the
-  configured labels; reference dependencies by issue number.
-- **google-docs** / **notion** / **other**: one doc or page per task in the
-  configured folder or parent.
+- **github-issues**: one tracking issue for the feature with the index table,
+  and one issue per task in the configured repo with the configured labels,
+  linked from the table.
+- **google-docs** / **notion** / **other**: one folder or parent page for the
+  feature with an index doc holding the table, and one doc or page per task
+  in it.
 
 For a destination outside the repo:
 
@@ -211,10 +221,12 @@ For a destination outside the repo:
   it exists.
 - **Privacy:** use `destination.private`. If it is unset, ask whether the
   specs should be private (visible only to the user) or shared like other
-  items in that location. If private, take the steps the destination needs (a
-  Confluence page restriction, an unshared Google Doc, a private Notion page; a
-  Jira or GitHub issue usually cannot be made private to one person, so say so
-  and offer a different destination). Check it took effect after creating.
+  items in that location. If the user wants them private, take the steps the
+  destination needs to keep every spec and the index private: a Confluence
+  page restriction on the parent page and each child page, unshared Google
+  Docs, private Notion pages. A Jira or GitHub issue usually cannot be made
+  private to one person, so say so and offer a destination that can. Check it
+  took effect after creating, and say if it could not.
 
 Creating pages or issues outside the repo is a write others can see: show the
 destination, who will be able to see the items, and the number of items to
@@ -225,23 +237,17 @@ and record its path, URL, or key.
 
 ### 6. Report
 
-Every spec carries its own ID, `Depends on`, and `Blocks` in its metadata
-table, and the index (the repo `index.md`, the Confluence parent page, or the
-Jira epic) lists every task with its dependencies, so `pdlc-develop` can
-rebuild the graph from the specs alone.
-
-
 - Number of tasks and waves, with the table.
 - Where the specs are, and any spec over its word or page limit.
 - Requirements no task covers, and open questions carried into HITL tasks.
 - Settings saved to `.agents/pdlc-implementation-specs/config.yaml` this run.
-- Next step: `pdlc-develop`, passing the architecture spec and the index (or
-  the list of spec paths or URLs).
+- Next step: `pdlc-develop`, passing the architecture spec and the specs'
+  one location (folder, parent page, epic, or tracking issue).
 
 ## Principles
 
 - The dependency graph is a contract with `pdlc-develop`: get it right and
   confirmed before writing specs.
 - A spec a subagent has to ask about is not finished.
-- Quote contracts, don't paraphrase them.
+- Link to the architecture spec; don't repeat or paraphrase it.
 - Settings come from the repo's YAML or from the user, never from a guess.

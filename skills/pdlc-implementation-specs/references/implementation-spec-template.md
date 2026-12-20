@@ -25,8 +25,9 @@ feature.
 
 ## Context
 
-What the implementer needs from the architecture spec, briefly, with links to
-the exact sections. Include the relevant decisions from the decision log.
+Links to the architecture spec sections this task implements, and to the
+decisions in its decision log that bear on it, using heading links. Do not
+repeat text from the architecture spec.
 
 ## Scope
 
@@ -51,19 +52,18 @@ Files this task must **not** change (owned by another task or public):
 
 ### Contracts to honour
 
-Quote the exact signatures, schemas, events, endpoints, or file formats from
-the architecture spec. Do not paraphrase.
+Heading links to the signatures, schemas, events, endpoints, or file formats
+in the architecture spec that this task must honour exactly. Do not repeat
+them here.
 
-```text
-<contract>
-```
+- 
 
-### Data and migrations
+### Data and migrations (if applicable)
 
 Schema changes, migrations, backfills, and how to roll them back. "None" if
 none.
 
-### Configuration and flags
+### Configuration and flags (if applicable)
 
 New config keys, environment variables, or feature flags, with their defaults.
 
