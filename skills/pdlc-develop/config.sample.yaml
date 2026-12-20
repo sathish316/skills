@@ -1,6 +1,6 @@
 # pdlc-develop settings: SAMPLE
 #
-# Copy to .agents/pdlc-develop/config.yaml in the repo being built (the skill
+# Copy to .agents/skills/pdlc-develop/config.yaml in the repo being built (the skill
 # does this for you on first run). That copy applies only to that repo.
 #
 # Every value here is deliberately unset (null). The skill uses a value only
@@ -20,6 +20,9 @@ worktree:
   # Where worktrees are created. {repo}, {feature}, {id}, {branch} are replaced.
   # examples: ../{repo}-worktrees/{id} | .worktrees/{feature}/{id}
   dir: null
+  # Tool used to create and remove worktrees.
+  # options: worktrunk (wt) | treehouse | git-worktree
+  tool: null
   # Remove a task's worktree after its PR is created.
   # options: true | false
   remove_after_pr: null
@@ -95,4 +98,21 @@ handoff:
   auto_qa: null
   # options: always | never | ask
   auto_demo: null
+  # When to hand off.
+  # options: after-each-spec | after-all-specs
+  timing: null
+  # How hand-offs run. remote-pipeline skips them here because a CI pipeline
+  # or other remote job runs them on each PR.
+  # options: subagent | inline | remote-pipeline
+  execution: null
+
+# Move linked Jira or GitHub issues as work progresses.
+issue_status:
+  # options: true | false
+  update: null
+  # Status (Jira transition, GitHub Project status, or label) while a task is
+  # being built. examples: In Progress | Doing | status:in-progress
+  in_progress: null
+  # Status once the task's PR is open. examples: In Review | Code Review | status:in-review
+  in_review: null
 

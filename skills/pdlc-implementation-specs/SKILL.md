@@ -1,7 +1,7 @@
 ---
 name: pdlc-implementation-specs
 description: >-
-  Implementation step of the PDLC (product development lifecycle) skills. Use when the user has an architecture spec or RFC (from pdlc-architecture, in the repo, Confluence, or Google Docs) and wants it split into tasks with implementation specs, e.g. "pdlc implementation specs", "break this architecture spec into tasks". Proposes a task breakdown with dependencies, confirms it with the user, then writes one implementation spec per task from references/implementation-spec-template.md and publishes them to the repo, Confluence, Jira, or another connected place. Reads per-repo settings from .agents/pdlc-implementation-specs/config.yaml if present and asks for anything unset. Its output is the input to pdlc-develop.
+  Implementation step of the PDLC (product development lifecycle) skills. Use when the user has an architecture spec or RFC (from pdlc-architecture, in the repo, Confluence, or Google Docs) and wants it split into tasks with implementation specs, e.g. "pdlc implementation specs", "break this architecture spec into tasks". Proposes a task breakdown with dependencies, confirms it with the user, then writes one implementation spec per task from references/implementation-spec-template.md and publishes them to the repo, Confluence, Jira, or another connected place. Reads per-repo settings from .agents/skills/pdlc-implementation-specs/config.yaml if present and asks for anything unset. Its output is the input to pdlc-develop.
 ---
 
 # PDLC Implementation Specs
@@ -32,7 +32,7 @@ own preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/pdlc-implementation-specs/config.yaml` in the target
+- **Repo config:** `.agents/skills/pdlc-implementation-specs/config.yaml` in the target
   repo. It applies only to that repo.
 
 Rules:
@@ -74,8 +74,6 @@ drafting, because they decide how much detail fits.
 - If it still does not fit, show the user which sections are longest and ask
   whether to raise the limit, cut scope, or move detail to an appendix that
   the limit does not count (and say so in the document).
-- If the `technical-writing` or `unslop` skills are installed, use them to
-  tighten and clean up each spec.
 - Report the final word count, and the page count where the destination gives
   one, against each limit.
 
@@ -180,6 +178,8 @@ For each task, fill every section. Rules:
   `auto-demo` should capture) so the review skills have specific targets.
 - Note anything the implementer must not change (shared files owned by
   another task, public APIs).
+- If the `technical-writing` or `unslop` skills are available, use them on
+  each spec to make it more readable.
 - Apply the length limits to each spec. A spec that cannot fit is often a
   sign the task is too big: offer to split it before raising the limit.
 
@@ -240,7 +240,7 @@ and record its path, URL, or key.
 - Number of tasks and waves, with the table.
 - Where the specs are, and any spec over its word or page limit.
 - Requirements no task covers, and open questions carried into HITL tasks.
-- Settings saved to `.agents/pdlc-implementation-specs/config.yaml` this run.
+- Settings saved to `.agents/skills/pdlc-implementation-specs/config.yaml` this run.
 - Next step: `pdlc-develop`, passing the architecture spec and the specs'
   one location (folder, parent page, epic, or tracking issue).
 
