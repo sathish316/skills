@@ -1,6 +1,6 @@
 # pdlc-pr-classifier repo rules: SAMPLE
 #
-# Copy to .agents/pdlc-pr-classifier/rules.yaml in a repo to extend the base
+# Copy to .agents/skills/pdlc-pr-classifier/rules.yaml in a repo to extend the base
 # rules (references/base-rules.yaml) for that repo. Same rule format as the
 # base rules. Nothing below is active until you copy and edit it; every
 # example is commented out.

@@ -1,7 +1,7 @@
 # pdlc-pr-classifier base rules
 #
 # The basic rule set shipped with the skill. A repo extends or overrides it in
-# .agents/pdlc-pr-classifier/rules.yaml (see rules.sample.yaml). Every rule
+# .agents/skills/pdlc-pr-classifier/rules.yaml (see rules.sample.yaml). Every rule
 # that matches contributes its level; the highest wins (high > medium > low).
 #
 # Rule fields:
@@ -22,7 +22,7 @@
 #   locked:      true means a repo cannot disable or cap this rule
 #
 # Placeholders {thresholds.*} and {test_paths} come from the repo's
-# .agents/pdlc-pr-classifier/config.yaml.
+# .agents/skills/pdlc-pr-classifier/config.yaml.
 
 rules:
   # ---------- self protection ----------
@@ -31,7 +31,7 @@ rules:
     locked: true
     description: The PR changes the classifier's own rules or settings, so it could lower its own risk.
     when:
-      paths_any: [".agents/pdlc-pr-classifier/**"]
+      paths_any: [".agents/skills/pdlc-pr-classifier/**"]
 
   # ---------- high ----------
   - id: security-sensitive-code

@@ -1,9 +1,9 @@
 # pdlc-pr-classifier settings: SAMPLE
 #
-# Copy to .agents/pdlc-pr-classifier/config.yaml in the repo whose PRs are
+# Copy to .agents/skills/pdlc-pr-classifier/config.yaml in the repo whose PRs are
 # classified (the skill does this for you on first run). That copy applies
 # only to that repo. Repo-specific rules go in
-# .agents/pdlc-pr-classifier/rules.yaml (see references/rules.sample.yaml).
+# .agents/skills/pdlc-pr-classifier/rules.yaml (see references/rules.sample.yaml).
 #
 # Every value here is deliberately unset (null). The skill uses a value only
 # when it is set in the repo config. For anything unset it asks you (all at

@@ -1,7 +1,7 @@
 ---
 name: pdlc-pr-classifier
 description: >-
-  PR triage step of the PDLC (product development lifecycle) skills, usable on any PR, including those pdlc-develop opens. Use when asked to classify, triage, or risk-rate pull requests, e.g. "classify this PR", "pdlc pr classifier", "which of these PRs are safe to merge". Puts each PR in one of three risk levels: low (ready to merge automatically), medium (ready to merge after a high-level review), or high (ready to merge after a detailed review), with the rules and evidence behind it. Starts from a basic rule set in references/base-rules.yaml, extended per repo by .agents/pdlc-pr-classifier/rules.yaml, and reads per-repo settings from .agents/pdlc-pr-classifier/config.yaml if present, asking for anything unset. Never merges a PR itself.
+  PR triage step of the PDLC (product development lifecycle) skills, usable on any PR, including those pdlc-develop opens. Use when asked to classify, triage, or risk-rate pull requests, e.g. "classify this PR", "pdlc pr classifier", "which of these PRs are safe to merge". Puts each PR in one of three risk levels: low (ready to merge automatically), medium (ready to merge after a high-level review), or high (ready to merge after a detailed review), with the rules and evidence behind it. Starts from a basic rule set in references/base-rules.yaml, extended per repo by .agents/skills/pdlc-pr-classifier/rules.yaml, and reads per-repo settings from .agents/skills/pdlc-pr-classifier/config.yaml if present, asking for anything unset. Never merges a PR itself.
 ---
 
 # PDLC PR Classifier
@@ -37,7 +37,7 @@ own preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/pdlc-pr-classifier/config.yaml` in the target repo.
+- **Repo config:** `.agents/skills/pdlc-pr-classifier/config.yaml` in the target repo.
   It applies only to that repo.
 
 Rules:
@@ -72,7 +72,7 @@ Classification is rule-based so it is explainable and can be tuned per repo.
   dependencies, public contracts, missing tests, and the classifier's own
   files. Size limits in them come from the `thresholds` settings, which are
   unset in the sample and asked once per repo.
-- **Repo rules:** `.agents/pdlc-pr-classifier/rules.yaml` in the target repo,
+- **Repo rules:** `.agents/skills/pdlc-pr-classifier/rules.yaml` in the target repo,
   in the same format (see [references/rules.sample.yaml](references/rules.sample.yaml)).
   A repo can add rules, change a base rule's level, disable a base rule by id,
   or replace the base set entirely (`rules.use_base_rules: false`). This is
@@ -89,7 +89,7 @@ Classification is rule-based so it is explainable and can be tuned per repo.
 
 **Read rules and settings from the base branch, never from the PR head.** A PR
 could otherwise lower its own risk. A PR that changes
-`.agents/pdlc-pr-classifier/` itself is always `high` (a base rule a repo
+`.agents/skills/pdlc-pr-classifier/` itself is always `high` (a base rule a repo
 cannot disable), and its new rules are not applied to it.
 
 ### Growing the rules
@@ -98,7 +98,7 @@ The rules get better as the repo uses them:
 
 - When the user, or a reviewer on the PR, disagrees with a level ("this should
   have been low"), ask what made it so, and propose a rule change for
-  `.agents/pdlc-pr-classifier/rules.yaml`: the new or changed rule, which past
+  `.agents/skills/pdlc-pr-classifier/rules.yaml`: the new or changed rule, which past
   PRs it would have changed, and why. Write it only after the user's yes.
 - When the user asks for a new rule in their own words ("treat terraform
   changes as high"), write it to the repo rules file, show it, and say which
@@ -189,7 +189,7 @@ head SHA rather than trusting the old result.
 
 Report, one line per PR: level, ready or not (and which gates failed), and the
 one or two rules that decided it. Then any rule changes proposed, and settings
-saved to `.agents/pdlc-pr-classifier/config.yaml` this run.
+saved to `.agents/skills/pdlc-pr-classifier/config.yaml` this run.
 
 ## Principles
 
