@@ -1,4 +1,6 @@
 # autodev config — example values only. Copy, rename and fill in your own.
+# Keep your real config outside this repo: a Linear/Confluence/Claude doc for cloud schedules,
+# ~/.claude/autodev/<name>.yml for local Claude Code, ~/.autodev/<name>.yml otherwise (see SKILL.md).
 # Run once:   /autodev run path/to/config.yaml
 # Plan only:  /autodev plan path/to/config.yaml
 
@@ -27,6 +29,20 @@ blocked_hitl_notification:
     status: Blocked              # lane or status that means "waiting on you"; the questions go in a comment
 
 name: example-autodev            # shown in the plan and reports
+
+# Optional. Big issues: without this block a big issue is done whole in one run.
+# With it, a run that finds an issue too big proposes a breakdown, asks for approval,
+# then does one part per run (the rest become plan rows).
+big_issues:
+  check: [on_plan, on_run]       # size issues when planning, and check again when one is picked
+  too_big_when:                  # any one of these
+    - it asks for several independent features or apps
+    - it would touch more than one repo
+    - it needs a new framework capability plus the apps that use it
+    - its smallest complete version would not fit one reviewable PR
+  action: propose_breakdown      # no code that run; ordered parts sent for approval
+  ask_via: blocked_hitl_notification
+  linear_sub_issues: false       # true: also create a tracker sub-issue per approved part
 
 schedule:                        # read by whatever scheduler invokes `/autodev run`
   cron: "0 16 * * *"             # every day at 16:00
@@ -75,8 +91,9 @@ stall:
 
 # Where the dependency-ordered plan lives. Ask the user when this isn't clear.
 ordered_execution_plan:
-  plan_location: repo            # repo | confluence-doc | linear-doc | jira-dependency-plan | linear-dependency-plan
-  # repo: <owner/repo>:<path>; confluence-doc / linear-doc: the document's name or URL;
+  plan_location: claude-doc      # claude-doc (first choice) | linear-doc | confluence-doc | repo | jira-dependency-plan | linear-dependency-plan
+  # repo: <owner/repo>:<path>; confluence-doc / linear-doc / claude-doc: the document's name or URL
+  # (claude-doc: a Claude doc, read and edited through the Claude Docs connector);
   # jira-dependency-plan: the epic or root issue whose links hold the order;
   # linear-dependency-plan: the issue whose sub-issues and relations hold the order
-  plan_details: example-org/example-app:docs/autodev-plan.md
+  plan_details: "autodev plan — example-autodev"   # Claude doc title or URL; for repo: example-org/example-app:docs/autodev-plan.md
