@@ -5,13 +5,7 @@ description: Use when asked to QA a pull request or branch — e.g. "QA this PR"
 
 # Auto QA
 
-> Inspired by the `ponytail-task-to-pr` workflow from
-> [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-> (MIT): a change is not done until it has been exercised, not just written.
-> The process below is rewritten in our own words and extended with a
-> marker-delimited QA section that lives in the PR description.
-
-QA means evidence, not vibes. This skill turns a PR's diff and stated intent
+QA means evidence. This skill turns a PR's diff and stated intent
 into a test plan, runs what can be run, exercises the changed behaviour the
 way a user or caller would, and writes the results — including the failures
 and the things that could not be tested — into the PR description where
@@ -31,7 +25,15 @@ reviewers will actually see them.
    linked issue with its acceptance criteria. Identify: what behaviour is
    supposed to change, for whom, and what must *not* change. Note the head
    SHA — that is the commit your results apply to, and it goes in the report.
-2. **Derive the test plan before running anything.** List test cases from:
+2. **Compare before and after to decide what to QA.** Read the code on the
+   PR's base branch to understand the behaviour before the change, and the
+   PR diff to understand the behaviour after it. From the two, list what is
+   impacted: changed behaviour, callers and features that share the changed
+   code, and data or contracts it touches. If the PR comes from an
+   implementation spec (linked in the PR body or the issue), read that
+   spec's acceptance criteria and QA notes too. Together these decide what
+   needs to be QAed.
+3. **Derive the test plan before running anything.** List test cases from:
    - Each acceptance criterion → at least one case that would fail if it
      were unmet.
    - The diff's risk areas: error paths, boundary values, auth/permission
@@ -41,7 +43,7 @@ reviewers will actually see them.
      change.
    Keep the plan proportional: a copy tweak does not need a load test; a
    payment-path change needs more than the happy path.
-3. **Set up safely.** Check out the PR head in a worktree or clean tree so
+4. **Set up safely.** Check out the PR head in a worktree or clean tree so
    you test the PR's code, not whatever was lying around. Use dev/test
    configuration and seeded or fixture data only — never production data,
    credentials, or endpoints. Record the environment (OS/runtime versions,
@@ -54,13 +56,13 @@ reviewers will actually see them.
    sandbox is available, stop and ask the requester before running
    anything; until they say yes, limit QA to reading the diff and mark
    execution-based cases as Blocked with that reason.
-4. **Run the existing checks, scoped to the change.** The repo's unit/
+5. **Run the existing checks, scoped to the change.** The repo's unit/
    integration tests for touched modules, plus linters, type checks, and
    build if the change could affect them. Widen to the full suite when the
    change is cross-cutting or the suite is fast; say which you ran. A
    pre-existing failure is reported as such, with evidence it also fails on
    the base branch if you claim that.
-5. **Exercise the changed behaviour directly.** Automated tests passing is
+6. **Exercise the changed behaviour directly.** Automated tests passing is
    necessary, not sufficient:
    - CLI/library: run the actual commands/functions with realistic and edge
      inputs; check exit codes, output, and side effects.
@@ -71,12 +73,12 @@ reviewers will actually see them.
      PR are `auto-demo`'s job; here, record what you observed.)
    - Data/migrations: run against a disposable database with representative
      fixture data, including rollback if one exists.
-6. **Record each result honestly.** Every planned case ends in exactly one
+7. **Record each result honestly.** Every planned case ends in exactly one
    of: **Pass**, **Fail** (with repro steps and observed vs expected),
    **Blocked** (with what blocks it), or **Not tested** (with why). Never
    mark a case Pass because the code "looks right", and never quietly drop
    a planned case — move it to Not tested with a reason.
-7. **Update the PR body's QA section.** Fetch the current body fresh
+8. **Update the PR body's QA section.** Fetch the current body fresh
    immediately before writing (someone may have edited it while you tested).
    Replace only the region between the markers, preserving everything else
    byte-for-byte:
@@ -93,10 +95,10 @@ reviewers will actually see them.
    auto-qa replaces its own previous section and leaves the rest untouched.
    Use `gh pr view --json body` / `gh pr edit --body-file`, or the GitHub
    connector's PR update, whichever is available and authorised.
-8. **Clean up.** Remove fixtures, seeded data, temp files, and any branches
+9. **Clean up.** Remove fixtures, seeded data, temp files, and any branches
    or processes you created for testing. Leave the working tree as you found
    it (or say what you left and why).
-9. **Report back**: verdict (ready / failures found / blocked), counts per
+10. **Report back**: verdict (ready / failures found / blocked), counts per
    result, the head SHA tested, and a link to the PR. If the head moved
    during QA, say the results apply to the earlier SHA and offer a re-run.
 
@@ -141,7 +143,7 @@ them.
 - No production data, credentials, or endpoints, ever. If a case can only be
   verified in production, it is Not tested with that reason.
 - Never run code from a fork or an outside contributor on a machine that
-  holds secrets. Sandbox it, or ask the requester first (see step 3).
+  holds secrets. Sandbox it, or ask the requester first (see step 4).
 - Preserve the PR body outside the markers exactly — including other tools'
   sections (e.g. `auto-demo`'s). Fetch fresh before writing; if the body
   changed under you, re-apply your section to the new body rather than
