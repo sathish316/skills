@@ -245,8 +245,7 @@ way those settings say:
 
 The hand-offs:
 
-- `auto-pr-reviewer`: a fresh review of the PR. It is GitHub-first; for
-  Bitbucket PRs use `pr-reviewer` instead.
+- `auto-pr-reviewer`: a fresh review of the PR, on GitHub or Bitbucket.
 - `auto-qa`: runs the tests and the spec's **QA notes** and writes results to
   the PR's QA section.
 - `auto-demo`: captures what the spec's **Demo notes** describe and writes the

@@ -6,7 +6,7 @@ description: >-
 
 # Auto PR Reviewer
 
-> Inspired by the `ponytail-review` and `ponytail-task-to-pr` skills from
+> Inspired by the `ponytail-review` skill from
 > [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
 > (MIT). The workflow below is rewritten in our own words and extended with
 > a repo learnings loop; credit for the original ideas goes to that project.
