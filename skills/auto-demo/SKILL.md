@@ -1,15 +1,9 @@
 ---
 name: auto-demo
-description: Use when asked to add a demo to a pull request — e.g. "demo this PR", "auto-demo", "add screenshots/video of the change to the PR". Captures the real running app (screenshots for static UI changes, short video/GIF for flows and motion, or a step-by-step text walkthrough), hosts the media so it renders in the PR body, and updates the PR's Demo section between auto-demo markers. Complements auto-qa (test evidence) and auto-pr-reviewer (code judgement).
+description: Use when asked to add a demo to a pull request — e.g. "demo this PR", "auto-demo", "add screenshots/video of the change to the PR". Captures the real running app (screenshots for static UI changes, short video/GIF for flows and motion, a step-by-step text walkthrough, or a narrated video with slides and a TTS voiceover for Loom or YouTube when asked), hosts the media so it renders in the PR body (or on Loom, YouTube, Google Drive, Dropbox or an Atlassian space when asked), and appends a Demo section to the PR description, keeping what is already there. Complements auto-qa (test evidence) and auto-pr-reviewer (code judgement).
 ---
 
 # Auto Demo
-
-> Inspired by the `ponytail-task-to-pr` workflow from
-> [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
-> (MIT): show the change working, don't just describe it. The process below
-> is rewritten in our own words, with explicit rules for hosting media so it
-> actually renders in a PR body.
 
 A reviewer should be able to see what changed without checking out the
 branch. This skill captures the change running for real, picks the lightest
@@ -30,6 +24,24 @@ for what it is.
      Before/after pair when the change modifies something existing.
    - Flow, interaction, animation, or state transition → short video or GIF
      (aim under ~30 seconds; trim dead time at the start/end).
+   - Narrated video demo → only when the user asks for a video with a
+     voiceover to upload to Loom or YouTube. Aim for about 60 seconds:
+     1. Write a demo script: what the PR or feature does and why it
+        matters, then the steps to show, with the narration for each.
+     2. Plan the visuals per script beat: a few slides (title, the problem,
+        what changed), and the real screens to show as screenshots or a
+        screen recording of the running app.
+     3. Voice the script with a TTS tool, using the voice the user picks
+        (check for Kokoro TTS first, as a CLI, Python package or MCP server;
+        otherwise use the TTS tool the environment has). List the voices
+        available and offer a few if the user has not picked one.
+     4. Assemble slides, images or video clips and the voiceover into one
+        video (for example with `ffmpeg`), timed to the narration, with
+        captions if the user wants them.
+     5. Watch it through before uploading: narration matches what is on
+        screen, nothing private shows, and it runs about a minute.
+     Upload it as in step 5 (Loom or YouTube through their connectors) and
+     label it in the PR as a narrated demo built from the real app.
    - CLI/API change → terminal capture or a fenced code block with the real
      command and its real output. Do not screenshot text that could be text.
    - Text walkthrough → when the requester asks for a text demo, or when
@@ -83,23 +95,29 @@ for what it is.
    - Do **not** rely on `raw.githubusercontent.com` URLs with tokens — they
      expire and the demo silently breaks. Do not hotlink third-party file
      hosts without the requester's approval.
+   3. **Another host the user names**, such as Atlassian (a Confluence page
+      attachment), Loom, Google Drive, Dropbox or YouTube: upload through
+      that service's connector, set sharing to what the user asks for
+      (private, unlisted or shared with the team; ask if they have not
+      said), and put the link in the PR. Most of these do not render inline
+      on GitHub or Bitbucket, so add a poster screenshot that links to the
+      video. If the connector is not available, say so and ask the user to
+      connect it or pick another host.
    - GitHub renders `.mp4`/`.mov`/`.webm` attachments as inline players;
      GIFs and PNG/JPG render as images. If a committed video does not
      render as a player in the body, link it with a poster screenshot.
-6. **Update the PR body's Demo section.** Fetch the current body fresh
-   immediately before writing. Replace only the region between the markers,
-   preserving everything else byte-for-byte (including `auto-qa`'s section):
-
-   ```markdown
-   <!-- auto-demo:start -->
-   ...generated demo section...
-   <!-- auto-demo:end -->
-   ```
-
-   If the markers are absent, append the section (with markers) at the end.
-   If they appear more than once, stop and ask. Re-running replaces the
-   previous demo (and, if media was committed to the branch, removes or
-   supersedes the old files rather than accumulating them).
+6. **Add the Demo section to the PR description.** Fetch the current body
+   fresh immediately before writing, and keep all of it as it is (including
+   any QA section). Then:
+   - If the description has no demo yet, append a `## Demo` section at the
+     end. Do not add markers.
+   - If it already has a demo, update that demo in place rather than adding
+     a second one: replace the region between `<!-- auto-demo:start -->` and
+     `<!-- auto-demo:end -->` if those markers are there, otherwise the
+     existing `## Demo` section (up to the next heading of the same level).
+     If there is more than one demo section, stop and ask which to update.
+   - When a re-run replaces media that was committed to the branch, remove
+     or supersede the old files rather than accumulating them.
 7. **Verify it renders.** Re-read the PR body after updating and confirm
    the media URLs resolve and the section is intact. A demo that 404s is
    worse than no demo — fix the hosting before reporting done.
@@ -112,7 +130,6 @@ for what it is.
 The Demo section written into the PR body:
 
 ```markdown
-<!-- auto-demo:start -->
 ## Demo
 
 <One or two sentences: what changed and what to look at.>
@@ -131,7 +148,6 @@ previous release, …).>*
 <!-- For flows, replace/augment with video: -->
 <video src="<media URL>" controls></video>
 *<Caption: steps shown, in order.>*
-<!-- auto-demo:end -->
 ```
 
 For CLI/API changes, the section is a fenced block with the exact command
@@ -141,7 +157,6 @@ the trim), plus one sentence on what to notice.
 For a text walkthrough, the section is:
 
 ```markdown
-<!-- auto-demo:start -->
 ## Demo (text walkthrough)
 
 Walked through on `<short SHA>` running <how>. No screenshots or video.
@@ -150,7 +165,6 @@ Walked through on `<short SHA>` running <how>. No screenshots or video.
 2. <Next step.> → <Observed result.>
 
 What to notice: <one sentence on the change this shows.>
-<!-- auto-demo:end -->
 ```
 
 ## Guardrails
@@ -160,8 +174,9 @@ What to notice: <one sentence on the change this shows.>
   fabricate a screenshot of a state the code cannot produce.
 - Privacy check every frame before upload. No production data, credentials,
   or personal information in media, captions, or alt text.
-- Preserve the PR body outside the markers exactly; fetch fresh before
-  writing so concurrent edits (human or `auto-qa`) are not clobbered.
+- Keep the existing PR description exactly as it is and only append or
+  update the Demo section; fetch fresh before writing so concurrent edits
+  (human or `auto-qa`) are not clobbered.
 - Respect binary-size hygiene: compress, prefer WebM to GIF, ask before
   committing large media to the branch, and clean up superseded demo files
   on re-runs. If the repo forbids committed binaries, use user-attachments

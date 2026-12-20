@@ -155,9 +155,9 @@ Derives a test plan from a PR's diff, linked issue, and acceptance criteria, act
 
 6. auto-demo
 
-Captures the real running app for a PR — screenshots (before/after) for static UI changes, short video/GIF for flows, real terminal output for CLI/API changes, or a step-by-step text walkthrough when asked for or when media can't be captured — hosts the media so it renders in the PR body, and updates the Demo section between `<!-- auto-demo:start -->` / `<!-- auto-demo:end -->` markers, with alt text, captions, and honest labelling of fixture/simulated captures.
+Captures the real running app for a PR — screenshots (before/after) for static UI changes, short video/GIF for flows, real terminal output for CLI/API changes, a step-by-step text walkthrough when asked for or when media can't be captured, or a ~60-second narrated video with slides and a TTS voiceover (Kokoro if available) for Loom or YouTube when asked — hosts the media so it renders in the PR body (or on Loom, YouTube, Google Drive, Dropbox or Atlassian when asked), and appends a Demo section to the PR description while keeping the rest, with alt text, captions, and honest labelling of fixture/simulated captures.
 
-Together, auto-pr-reviewer (judge the code), auto-qa (prove it works), and auto-demo (show it working) cover the review side of a PR; each writes only its own marker-delimited section or review, so they compose without clobbering each other.
+Together, auto-pr-reviewer (judge the code), auto-qa (prove it works), and auto-demo (show it working) cover the review side of a PR; each writes only its own review or PR-description section and keeps the rest, so they compose without clobbering each other.
 
 # Resources
 
