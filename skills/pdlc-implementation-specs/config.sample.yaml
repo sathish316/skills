@@ -1,6 +1,6 @@
 # pdlc-implementation-specs settings: SAMPLE
 #
-# Copy to .agents/pdlc-implementation-specs/config.yaml in the repo where the
+# Copy to .agents/skills/pdlc-implementation-specs/config.yaml in the repo where the
 # feature is built (the skill does this for you on first run). That copy
 # applies only to that repo.
 #
