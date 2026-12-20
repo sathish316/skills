@@ -15,6 +15,8 @@ One issue per run, end to end, from a YAML config. A run never merges, closes or
 | `/autodev run <config.yml>` | Execute exactly one iteration (below), once, then stop. A scheduler invokes this same command. |
 | `/autodev status <config.yml>` | Read-only: open autodev PRs vs `stall.max_open_prs`, next plan row, rows waiting on input. |
 
+`<config.yml>` is a file path, or a tracker document reference such as `linear:<document URL or title>`. In a document, the first ```yaml block is the config and the `## Plan` section is the plan; a run updates that section in place (row statuses, PR links, run log). Use a document when the runner can't keep files between runs.
+
 If the config path is missing, ask for it. If `plan.path` doesn't exist when `run` is called, do `plan` first, report it, and stop (the first real issue runs next time).
 
 ## Config
@@ -89,8 +91,9 @@ The skill itself doesn't schedule. Point the scheduler (cron, a routine, CI) at 
 
 Apply this section only when the skill runs inside Claude Duet (a channel, thread or scheduled routine). Everything above stays the same.
 
-- **Where files live:** keep the real config and plan in the channel's shared folder (e.g. `/mnt/project-files/<job>/config.yaml` and `plan.md`), never in a repo. The container disk is wiped between sessions; the shared folder isn't.
-- **Routine:** the routine's prompt must stand alone: "Run `/autodev run /mnt/project-files/<job>/config.yaml` once, following the autodev skill at <path to skills/autodev/SKILL.md>." Set its schedule from `schedule.cron` and `schedule.timezone`. A routine run starts with no chat history, so everything it needs is in the config, the plan and this skill.
+- **Where state lives:** scheduled Duet runs don't get the channel's shared folder (`/mnt/project-files`) and their container disk is wiped, so keep the config and the plan in one tracker document the connectors can read and edit (e.g. a Linear document named "Autodev config and plan" in the team that owns the projects, with `plan.linear_document` pointing at it). The document is the source of truth. Interactive sessions that have the shared folder may keep a copy there and sync it after each run. Never keep the real config in a repo.
+- **Routine:** the routine's prompt must stand alone: "Run `/autodev run linear:<document URL>` once, following the autodev skill at <path to skills/autodev/SKILL.md>." Set its schedule from `schedule.cron` and `schedule.timezone`. A routine run starts with no chat history, so everything it needs is in the document and this skill.
+- **Plan writes:** update only the picked row, its PR link and one run-log line in the document, with a small patch rather than rewriting the whole document, so edits the user made by hand survive.
 - **Unattended runs:** a scheduled run has nobody to answer. It may open PRs on the user's own repos, move statuses in the user's own tracker and add tasks to the user's own Todoist, because the user set the routine up for exactly that. It never merges, sends messages to other people, pays, signs in anywhere new, or posts publicly. Anything like that becomes a next-steps doc and a Todoist reminder.
 - **Connectors:** use the Linear and Todoist connectors for the tracker and reminders, not their HTTP APIs. If a connector is missing or refuses, stop and report which one, without a workaround.
 - **GitHub:** only `gh api` (REST) works in Duet; `gh pr`, `gh issue` and GraphQL are refused. Open PRs with `gh api repos/{owner}/{repo}/pulls -f title=... -f head=... -f base=... -f body=...`, add labels with `gh api repos/{owner}/{repo}/issues/{n}/labels -f "labels[]=<label>"`, and count open job PRs with `gh api -X GET search/issues -f q='is:pr is:open label:<stall.label> repo:<owner>/<repo> ...'`. Only repos attached to the Duet project are reachable.

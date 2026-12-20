@@ -64,3 +64,5 @@ todoist:
 
 plan:
   path: ./autodev-plan.md        # where the ordered plan lives
+  linear_document: ""            # or a tracker document that holds this config and the plan,
+                                 # e.g. https://linear.app/example-org/document/autodev-config-and-plan-000000000000
