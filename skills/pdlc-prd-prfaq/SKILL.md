@@ -1,7 +1,7 @@
 ---
 name: pdlc-prd-prfaq
 description: >-
-  Product step of the PDLC (product development lifecycle) skills, before pdlc-architecture. Use when the user wants a PRFAQ, a PRD, or both for a feature, e.g. "pdlc prd prfaq", "write a PRFAQ for X", "grill me and write the PRD". Interviews the user one question at a time (grill-me style) from the customer's side first, then writes an Amazon-style PRFAQ (press release plus FAQ) from references/prfaq-template.md and a PRD from references/prd-template.md, keeps each within the word and page limits set for the repo, and publishes them to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from .agents/pdlc-prd-prfaq/config.yaml if present and asks for anything unset. Its PRD can be the input to pdlc-architecture.
+  Product step of the PDLC (product development lifecycle) skills, before pdlc-architecture. Use when the user wants a PRFAQ, a PRD, or both for a feature, e.g. "pdlc prd prfaq", "write a PRFAQ for X", "grill me and write the PRD". Interviews the user one question at a time (grill-me style) from the customer's side first, then writes an Amazon-style PRFAQ (press release plus FAQ) from references/prfaq-template.md and a PRD from references/prd-template.md, keeps each within the word and page limits set for the repo, and publishes them to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from .agents/skills/pdlc-prd-prfaq/config.yaml if present and asks for anything unset. Its PRD can be the input to pdlc-architecture.
 ---
 
 # PDLC PRD and PRFAQ
@@ -40,7 +40,7 @@ own preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/pdlc-prd-prfaq/config.yaml` in the target repo. It
+- **Repo config:** `.agents/skills/pdlc-prd-prfaq/config.yaml` in the target repo. It
   applies only to that repo.
 
 Rules:
@@ -201,7 +201,7 @@ gets a yes. Read each document back after publishing.
   where available, against the limits.
 - The headline, the main customer benefit, and the success metrics.
 - Open questions, and questions for architecture.
-- Settings saved to `.agents/pdlc-prd-prfaq/config.yaml` this run.
+- Settings saved to `.agents/skills/pdlc-prd-prfaq/config.yaml` this run.
 - Next step: `pdlc-architecture`, passing the PRD's path or URL.
 
 ## Principles
