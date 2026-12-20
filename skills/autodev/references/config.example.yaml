@@ -1,6 +1,7 @@
 # autodev config — example values only. Copy, rename and fill in your own.
-# Keep your real config outside this repo: a Linear/Confluence/Claude doc for cloud schedules,
-# ~/.claude/autodev/<name>.yml for local Claude Code, ~/.autodev/<name>.yml otherwise (see SKILL.md).
+# Keep your real config outside this repo: a Claude/Linear/Confluence doc for cloud schedules,
+# ~/.claude/skills/autodev-<name>/config.yml (next to the instance skill) for local Claude Code,
+# ~/.autodev/<name>.yml otherwise (see SKILL.md).
 # Run once:   /autodev run path/to/config.yaml
 # Plan only:  /autodev plan path/to/config.yaml
 

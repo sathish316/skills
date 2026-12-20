@@ -106,7 +106,7 @@ Do these in order. Stop at the first step that ends the run, and always finish w
 
 ## Scheduling
 
-The skill itself doesn't schedule. Point the scheduler (cron, a routine, CI) at `/autodev run <config.yml>` using `schedule.cron` and `schedule.timezone` from the config. [SCHEDULE_EXAMPLE.md](SCHEDULE_EXAMPLE.md) is an example routine prompt. To run the same project ad hoc between scheduled runs, add a per-project command (see [Per-instance command](#per-instance-command-autodev-name)) pointing at the same config, and keep the config where the [table above](#where-to-keep-the-config) says for where the schedule runs.
+The skill itself doesn't schedule. Point the scheduler (a cloud routine, CI, or `launchd`/`cron` running `claude -p` on the user's machine) at `/autodev run <config.yml>`, or at the instance skill (`/autodev-<name> run`), using `schedule.cron` and `schedule.timezone` from the config. A local schedule runs only while the machine is awake; `launchd` runs a missed job when the machine wakes, `cron` skips it. [SCHEDULE_EXAMPLE.md](SCHEDULE_EXAMPLE.md) is an example routine prompt. To run the same project ad hoc between scheduled runs, add a per-project command (see [Per-instance command](#per-instance-command-autodev-name)) pointing at the same config, and keep the config where the [table above](#where-to-keep-the-config) says for where the schedule runs.
 
 ## Agent-specific guidelines
 
