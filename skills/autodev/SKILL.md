@@ -1,6 +1,6 @@
 ---
 name: autodev
-description: Daily autonomous developer for a backlog. Builds a dependency-ordered plan from project-management issues (Jira, Linear or GitHub Issues), then each run implements exactly one issue in a feature branch, opens a labelled PR against the configured base branch, moves the issue's status, and adds a reminder in a todo list or moves the issue to a human review/test lane. Stalls when too many of its PRs are open. Driven by a YAML config. Use when the user says "/autodev plan <config>", "/autodev run <config>" or "/autodev status <config>", or runs a per-project command such as "/autodev-foo run" that wraps one config.
+description: Daily autonomous developer for a backlog. Builds a dependency-ordered plan from project-management issues (Jira, Linear or GitHub Issues), then each run implements exactly one issue in a feature branch, opens a labelled PR against the configured base branch, moves the issue's status, and adds a reminder in a todo list or moves the issue to a human review/test lane. Stalls when too many of its PRs are open. Driven by a YAML config. Use when the user says "/autodev plan <config>", "/autodev run <config>" or "/autodev status <config>", or runs a per-instance command such as "/autodev-foo run" that wraps one config and its repos.
 ---
 
 # autodev
@@ -17,9 +17,9 @@ One issue per run, end to end, from a YAML config. A run never merges, closes or
 
 `<config.yml>` is a file path, or a document reference such as `linear:<document URL or title>`, `confluence:<page URL>` or `claude-doc:<doc URL or title>` whose first ```yaml block is the config. Use a document when the runner can't keep files between runs. See [Where to keep the config](#where-to-keep-the-config).
 
-### Per-project command (`/autodev-<project>`)
+### Per-instance command (`/autodev-<name>`)
 
-A project's autodev can also be set up as its own ad-hoc command, e.g. `/autodev-foo`, that runs this skill with that project's config, so the user can run an iteration any time without waiting for the schedule. It takes the same verbs (`/autodev-foo run`, `/autodev-foo plan`, `/autodev-foo status`) and expands to `/autodev <verb> <that config>`. Scheduled and ad-hoc runs share one config and one plan, so every rule here (one issue per run, the stall limit, the draft gate, never merging) holds for both. Before picking, an ad-hoc run checks the plan for an issue already `in-progress` from a run that may still be going (started within the last few hours) and, if there is one, reports it and stops instead of starting a second issue. Write the command as a Claude Code command file or a skill, from [references/autodev-project-command.example.md](references/autodev-project-command.example.md); keep the config itself outside the command, where the scheduler can read it too.
+An autodev **instance** is one config, one plan and one set of repos. Each instance can be set up as its own ad-hoc command or skill, e.g. `/autodev-foo`, that runs this skill with that instance's config and works only on the repos in its `code_hosting.repos` (an issue that needs any other repo becomes a question for the user), so the user can run an iteration any time without waiting for the schedule. It takes the same verbs (`/autodev-foo run`, `/autodev-foo plan`, `/autodev-foo status`) and expands to `/autodev <verb> <that config>`. Scheduled and ad-hoc runs share one config and one plan, so every rule here (one issue per run, the stall limit, the draft gate, never merging) holds for both. Before picking, an ad-hoc run checks the plan for an issue already `in-progress` from a run that may still be going (started within the last few hours) and, if there is one, reports it and stops instead of starting a second issue. Write the command as a Claude Code command file or a skill, from [references/autodev-project-command.example.md](references/autodev-project-command.example.md); keep the config itself outside the command, where the scheduler can read it too.
 
 If the config is missing, ask for it. If the plan doesn't exist yet when `run` is called, do `plan` first, report it, and stop (the first real issue runs next time).
 
@@ -106,7 +106,7 @@ Do these in order. Stop at the first step that ends the run, and always finish w
 
 ## Scheduling
 
-The skill itself doesn't schedule. Point the scheduler (cron, a routine, CI) at `/autodev run <config.yml>` using `schedule.cron` and `schedule.timezone` from the config. [SCHEDULE_EXAMPLE.md](SCHEDULE_EXAMPLE.md) is an example routine prompt. To run the same project ad hoc between scheduled runs, add a per-project command (see [Per-project command](#per-project-command-autodev-project)) pointing at the same config, and keep the config where the [table above](#where-to-keep-the-config) says for where the schedule runs.
+The skill itself doesn't schedule. Point the scheduler (cron, a routine, CI) at `/autodev run <config.yml>` using `schedule.cron` and `schedule.timezone` from the config. [SCHEDULE_EXAMPLE.md](SCHEDULE_EXAMPLE.md) is an example routine prompt. To run the same project ad hoc between scheduled runs, add a per-project command (see [Per-instance command](#per-instance-command-autodev-name)) pointing at the same config, and keep the config where the [table above](#where-to-keep-the-config) says for where the schedule runs.
 
 ## Agent-specific guidelines
 
