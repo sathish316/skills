@@ -1,7 +1,8 @@
 # pdlc-develop settings: SAMPLE
 #
-# Copy to .agents/skills/pdlc-develop/config.yaml in the repo being built (the skill
-# does this for you on first run). That copy applies only to that repo.
+# In the repo where the skill runs, these keys go in .agents/skills.yaml,
+# nested under config: then pdlc-develop: (the skill adds them on first run).
+# They apply only to that repo.
 #
 # Every value here is deliberately unset (null). The skill uses a value only
 # when it is set in the repo config. For anything unset it asks you (all at

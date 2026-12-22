@@ -1,7 +1,7 @@
 ---
 name: pdlc-implementation-specs
 description: >-
-  Implementation step of the PDLC (product development lifecycle) skills. Use when the user has an architecture spec or RFC (from pdlc-architecture, in the repo, Confluence, or Google Docs) and wants it split into tasks with implementation specs, e.g. "pdlc implementation specs", "break this architecture spec into tasks". Proposes a task breakdown with dependencies, confirms it with the user, then writes one implementation spec per task from references/implementation-spec-template.md and publishes them to the repo, Confluence, Jira, or another connected place. Reads per-repo settings from .agents/skills/pdlc-implementation-specs/config.yaml if present and asks for anything unset. Its output is the input to pdlc-develop.
+  Implementation step of the PDLC (product development lifecycle) skills. Use when the user has an architecture spec or RFC (from pdlc-architecture, in the repo, Confluence, or Google Docs) and wants it split into tasks with implementation specs, e.g. "pdlc implementation specs", "break this architecture spec into tasks". Proposes a task breakdown with dependencies, confirms it with the user, then writes one implementation spec per task from references/implementation-spec-template.md and publishes them to the repo, Confluence, Jira, or another connected place. Reads per-repo settings from the config.pdlc-implementation-specs section of .agents/skills.yaml if present and asks for anything unset. Its output is the input to pdlc-develop.
 ---
 
 # PDLC Implementation Specs
@@ -32,14 +32,18 @@ own preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/skills/pdlc-implementation-specs/config.yaml` in the target
-  repo. It applies only to that repo.
+- **Repo config:** the `config.pdlc-implementation-specs` section of `.agents/skills.yaml` in the
+  target repo, the file that also lists the repo's agent skills. It applies
+  only to that repo.
 
 Rules:
 
-1. At the start, read the repo config. If it does not exist, create it by
-   copying the sample unchanged (every value unset), and tell the user in one
-   line where it is.
+1. At the start, read the repo config. If `.agents/skills.yaml` or its
+   `config.pdlc-implementation-specs` section does not exist, add the section with every key
+   from the sample, unset, nested under `config:` then `pdlc-implementation-specs:`, and tell
+   the user in one line where it is. Leave the rest of the file, such as
+   `sources:`, unchanged. If an older `.agents/skills/pdlc-implementation-specs/config.yaml`
+   exists, move its values into the section and delete that file.
 2. For each setting this run needs: if the repo config has a value, use it and
    do not ask. If it is unset (`null`, empty, or missing), ask the user,
    listing the options from the sample. You may say which option you would
@@ -240,7 +244,7 @@ and record its path, URL, or key.
 - Number of tasks and waves, with the table.
 - Where the specs are, and any spec over its word or page limit.
 - Requirements no task covers, and open questions carried into HITL tasks.
-- Settings saved to `.agents/skills/pdlc-implementation-specs/config.yaml` this run.
+- Settings saved to `config.pdlc-implementation-specs` in `.agents/skills.yaml` this run.
 - Next step: `pdlc-develop`, passing the architecture spec and the specs'
   one location (folder, parent page, epic, or tracking issue).
 

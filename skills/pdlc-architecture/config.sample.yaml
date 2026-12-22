@@ -1,8 +1,8 @@
 # pdlc-architecture settings: SAMPLE
 #
-# Copy to .agents/skills/pdlc-architecture/config.yaml in the repo where the feature
-# is built (the skill does this for you on first run). That repo config
-# applies only to that repo.
+# In the repo where the skill runs, these keys go in .agents/skills.yaml,
+# nested under config: then pdlc-architecture: (the skill adds them on first run).
+# They apply only to that repo.
 #
 # Every value here is deliberately unset (null). The skill uses a value only
 # when it is set in the repo config. For anything unset it asks you, uses your

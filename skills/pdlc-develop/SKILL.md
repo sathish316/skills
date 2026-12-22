@@ -1,7 +1,7 @@
 ---
 name: pdlc-develop
 description: >-
-  Build step of the PDLC (product development lifecycle) skills, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from .agents/skills/pdlc-develop/config.yaml if present and asks for anything unset. Hands each PR to pdlc-pr-reviewer, pdlc-qa and pdlc-demo.
+  Build step of the PDLC (product development lifecycle) skills, run from Claude Code. Use when the user has an architecture spec and implementation specs (from pdlc-architecture and pdlc-implementation-specs, in the repo, Confluence, Jira, or elsewhere) and wants them turned into working code, e.g. "pdlc develop", "build these implementation specs". Builds the dependency graph, runs subagents wave by wave in dependency order, puts each task in a branch or a worktree as the user chooses, and pushes and opens draft, open, or stacked PRs on GitHub or Bitbucket as configured. Reads per-repo settings from the config.pdlc-develop section of .agents/skills.yaml if present and asks for anything unset. Hands each PR to pdlc-pr-reviewer, pdlc-qa and pdlc-demo.
 ---
 
 # PDLC Develop
@@ -34,14 +34,18 @@ preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/skills/pdlc-develop/config.yaml` in the target repo. It
-  applies only to that repo.
+- **Repo config:** the `config.pdlc-develop` section of `.agents/skills.yaml` in the
+  target repo, the file that also lists the repo's agent skills. It applies
+  only to that repo.
 
 Rules:
 
-1. At the start, read the repo config. If it does not exist, create it by
-   copying the sample unchanged (every value unset), and tell the user in one
-   line where it is.
+1. At the start, read the repo config. If `.agents/skills.yaml` or its
+   `config.pdlc-develop` section does not exist, add the section with every key
+   from the sample, unset, nested under `config:` then `pdlc-develop:`, and tell
+   the user in one line where it is. Leave the rest of the file, such as
+   `sources:`, unchanged. If an older `.agents/skills/pdlc-develop/config.yaml`
+   exists, move its values into the section and delete that file.
 2. For each setting this run needs: if the repo config has a value, use it and
    do not ask. If it is unset (`null`, empty, or missing), ask the user,
    listing the options from the sample. You may say which option you would
@@ -261,7 +265,7 @@ their own section of the PR body, so they can run in any combination.
 - Verification results per task.
 - What still needs the user: HITL answers, failed tasks, PRs to review and
   merge, and the merge order for a stack.
-- Settings saved to `.agents/skills/pdlc-develop/config.yaml` this run.
+- Settings saved to `config.pdlc-develop` in `.agents/skills.yaml` this run.
 
 ## Principles
 
