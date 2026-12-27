@@ -1,0 +1,4 @@
+interface:
+  display_name: "htop-ai"
+  short_description: "Compact live process report for AI apps and Herdr"
+  default_prompt: "Use $htop-ai to show process count, CPU, and memory for my AI apps."

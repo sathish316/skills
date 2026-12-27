@@ -1,0 +1,55 @@
+# htop-ai's supported YAML subset uses ordinary YAML scalars and JSON-style
+# flow arrays. The CLI reads this without external YAML packages.
+sample_interval_seconds: 0.5
+groups:
+  - id: herdr_app
+    label: herdr-app
+    names: ["herdr-app"]
+    arg_patterns: []
+    include_descendants: false
+  - id: herdr_core
+    label: herdr-core
+    names: ["herdr-core", "hc"]
+    arg_patterns: []
+    include_descendants: false
+  - id: herdr_terminals
+    label: Herdr terminals
+    names: []
+    arg_patterns: []
+    env_any: ["HC_TERMINAL_ID", "HC_TERMINAL_SOCKET"]
+    terminal_socket_env: HC_TERMINAL_SOCKET
+    core_scope_env: HC_SCOPE
+    terminal_id_env: HC_TERMINAL_ID
+    parent: herdr_core
+    per_core: true
+    include_descendants: true
+  - id: claude_desktop
+    label: Claude Desktop
+    names: ["claude-desktop"]
+    arg_patterns: ["/usr/lib/claude-desktop/", "/\\.config/Claude/claude-code/"]
+    include_descendants: true
+  - id: claude_cli
+    label: Claude CLI
+    names: ["claude", "claude-code", "claude-agent-acp"]
+    arg_patterns: ["@anthropic-ai/claude-code", "/claude/versions/.*/claude"]
+    include_descendants: true
+  - id: codex_desktop
+    label: Codex Desktop (ChatGPT)
+    names: ["chatgpt", "chatgpt-desktop", "codex-desktop", "codex-app"]
+    arg_patterns: ["/usr/lib/chatgpt/ChatGPT", "/usr/lib/chatgpt/browser_crashpad_handler", "/usr/lib/chatgpt/resources/codex", "/codex-desktop/", "openai\\.codex"]
+    include_descendants: true
+  - id: codex_cli
+    label: Codex CLI
+    names: ["codex", "codex-acp", "codex-linux-sandbox"]
+    arg_patterns: ["/codex/packages/(standalone|app-server-daemon)/.*/bin/codex"]
+    include_descendants: true
+  - id: pi_cli
+    label: Pi CLI
+    names: ["pi", "pi-agent", "pi-acp", "pi-coding-agent"]
+    arg_patterns: ["@mariozechner/pi-coding-agent", "/\\.pi/agent/bin/pi"]
+    include_descendants: true
+  - id: t3_code
+    label: T3 Code
+    names: ["t3code", "t3-code", "t3"]
+    arg_patterns: ["com\\.t3tools\\.T3Code", "/opt/T3 Code"]
+    include_descendants: true
