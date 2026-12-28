@@ -152,13 +152,13 @@ flowchart TD
 
 ### Per-repo settings
 
-Each PDLC skill ships a `config.sample.yaml` that lists every setting with its options and sets no values, so nothing is assumed for you. On first use in a repo, the skill copies it to `.agents/skills/<skill-name>/config.yaml` in that repo (the repo config). After that:
+Each PDLC skill ships a `config.sample.yaml` that lists every setting with its options and sets no values, so nothing is assumed for you. On first use in a repo, the skill adds those keys, unset, to that repo's `.agents/skills.yaml` under `config:` then `<skill-name>:` (the repo config), leaving the rest of the file, such as its list of agent skills, alone. Keeping settings out of the skill's own folder lets the skill be a symlink into a pinned submodule while the settings are committed with the repo. After that:
 
 - A setting with a value in the repo config is used without asking.
 - A setting that is unset is asked when a run needs it, and your answer is saved back into the repo config, so the next run does not ask again.
 - Tell the skill a new preference ("use worktrees from now on") and it updates the repo config; or edit it yourself. Paths such as the spec folder or the Confluence parent page are yours to set per repo.
 - pdlc-architecture and pdlc-implementation-specs also have length limits: `max_words` and `max_pages` per document. A draft over a limit is tightened before you see it (with the `technical-writing` and `unslop` skills if installed), and the final counts are reported.
-- Credentials never go in these files.
+- Credentials never go in this file.
 
 ## Standalone skills
 

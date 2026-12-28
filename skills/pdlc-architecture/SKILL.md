@@ -1,7 +1,7 @@
 ---
 name: pdlc-architecture
 description: >-
-  Architecture step of the PDLC (product development lifecycle) skills. Use when the user wants an architecture spec, tech design, or RFC for something they are about to build, e.g. "pdlc architecture", "write an architecture spec for X", "grill me and write the design". Interviews the user one question at a time (grill-me style) until every section of the chosen template is answered, writes the spec from references/architecture-spec-template.md or references/rfc-template.md, and publishes it to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from .agents/skills/pdlc-architecture/config.yaml if present and asks for anything unset. Its output is the input to pdlc-implementation-specs.
+  Architecture step of the PDLC (product development lifecycle) skills. Use when the user wants an architecture spec, tech design, or RFC for something they are about to build, e.g. "pdlc architecture", "write an architecture spec for X", "grill me and write the design". Interviews the user one question at a time (grill-me style) until every section of the chosen template is answered, writes the spec from references/architecture-spec-template.md or references/rfc-template.md, and publishes it to the repo, Confluence, Google Docs, or another connected place. Reads per-repo settings from the config.pdlc-architecture section of .agents/skills.yaml if present and asks for anything unset. Its output is the input to pdlc-implementation-specs.
 ---
 
 # PDLC Architecture
@@ -36,14 +36,18 @@ own preferences.
 - **Sample:** [`config.sample.yaml`](config.sample.yaml) in this skill lists
   every setting and its options. It sets no values: nothing is assumed on the
   user's behalf.
-- **Repo config:** `.agents/skills/pdlc-architecture/config.yaml` in the target repo.
-  It applies only to that repo.
+- **Repo config:** the `config.pdlc-architecture` section of `.agents/skills.yaml` in the
+  target repo, the file that also lists the repo's agent skills. It applies
+  only to that repo.
 
 Rules:
 
-1. At the start, read the repo config. If it does not exist, create it by
-   copying the sample unchanged (every value unset), and tell the user in one
-   line where it is.
+1. At the start, read the repo config. If `.agents/skills.yaml` or its
+   `config.pdlc-architecture` section does not exist, add the section with every key
+   from the sample, unset, nested under `config:` then `pdlc-architecture:`, and tell
+   the user in one line where it is. Leave the rest of the file, such as
+   `sources:`, unchanged. If an older `.agents/skills/pdlc-architecture/config.yaml`
+   exists, move its values into the section and delete that file.
 2. For each setting this run needs: if the repo config has a value, use it and
    do not ask. If it is unset (`null`, empty, or missing), ask the user,
    listing the options from the sample. You may say which option you would
@@ -199,7 +203,7 @@ right.
 - Where the spec is (path or URL), with its word count, and page count where
   available, against the limits.
 - Key decisions in a few lines, and open questions.
-- Settings saved to `.agents/skills/pdlc-architecture/config.yaml` this run.
+- Settings saved to `config.pdlc-architecture` in `.agents/skills.yaml` this run.
 - Next step: `pdlc-implementation-specs`, passing this spec's path or URL.
 
 ## Principles
