@@ -192,7 +192,7 @@ Whatever the runtime, each role needs its own context, a brief that survives a r
 2. **Prepare the board** with the five stages and the labels, as the issue manager's file says.
 3. **Find or create one session per role** as the runtime's file says. Leave the architect out until a card needs one.
 4. **Give each session its brief** from the template below. Keep it short, because the role file has the details.
-5. **Give each session its access now:** the repo and its submodules, the issue manager, and leave to install the project's own packages. Every role that runs the code needs this, and each will stop and ask if it is missing.
+5. **Give each session its access now:** the repo and its submodules, the issue manager, and leave to install the project's own packages. Every role that runs the code needs this, and each will stop and ask if it is missing. The repo also needs the skills that two roles build on: `ponytail-review` for the code reviewer, and `grill-me` or `grilling` for the product manager. Their role files have the install commands. Ask the human before you install either.
 6. **Start the project's memory** from its [template](memory/project-specific-memory/_template.md), and settle whether it gets committed. It depends on whether the repo is public.
 7. **Try one small card** from request to Human Review before sending real work.
 
