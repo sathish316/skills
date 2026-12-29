@@ -1,0 +1,54 @@
+# trunk-based-multirole-development settings: SAMPLE
+#
+# In the project repo, these keys go in .agents/skills.yaml, nested under
+# config: then trunk-based-multirole-development:
+#
+# Every value here is deliberately unset (null). The skill uses a value only
+# when it is set in the repo. It asks for anything unset during setup, then
+# saves the answer there.
+#
+# Never put tokens or passwords in this file. In a public repo, also leave out
+# private board and chat links, and keep those in each role's brief.
+
+product:
+  # example: Acme Shop
+  name: null
+  # One line on what it is, used in each role's brief.
+  summary: null
+
+# The branch that work lands on. examples: main | develop
+trunk: null
+
+issue_manager:
+  # A file name in resources/issue-managers/. options: trello
+  tool: null
+  # Board or project link.
+  board: null
+  # Short prefix for card keys. SHOP gives SHOP-8. Leave unset for a tool
+  # that already has keys.
+  key_prefix: null
+  # Real lane or status name for each stage.
+  stages:
+    todo: null           # example: To Do
+    doing: null          # example: Doing
+    agent_testing: null  # example: Agent Testing
+    human_review: null   # example: Human Testing/Review
+    done: null           # example: Done
+
+repository:
+  # A file name in resources/repositories/. options: github | bitbucket
+  host: null
+  # owner/name on GitHub, workspace/slug on Bitbucket. example: acme/shop
+  repo: null
+  # What to try first. The other one is the fallback. When unset, Bitbucket
+  # uses mcp first and GitHub uses cli first.
+  # options: cli | mcp
+  access: null
+
+# A file name in resources/runtimes/.
+# options: claude-duet | claude-projects | grok-build-projects | rex | herdr
+runtime: null
+
+# When a card meets the architect list before the build.
+# options: ask (propose it to the human) | auto (send it) | never
+architect: null
