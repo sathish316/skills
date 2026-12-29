@@ -24,7 +24,7 @@ You chat with one coordinator agent. It plans and starts other agents, and doesn
 
 The coordinator passes work on, so an agent's last message to it must be the full handoff message.
 
-It can also act without a prompt on a schedule, a Slack channel, PR activity or CI runs, once you ask it to. The docs name no trigger for a Trello card. To catch a missed handoff, ask it to check the board on a schedule.
+It can also act without a prompt on a schedule, a Slack channel, PR activity or CI runs, once you ask it to. The docs name no trigger for a card in Trello or Jira. To catch a missed handoff, ask it to check the board on a schedule.
 
 ## What persists
 

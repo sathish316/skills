@@ -1,6 +1,6 @@
 ---
 name: trunk-based-multirole-development
-description: Run a project with separate agent roles (product manager, engineer, QA, code reviewer and an optional architect) that build straight on the trunk branch and pass each card on through an issue board, with a human making the final call. Use when the user wants to set up these roles for a project, asks an agent to act as one of them ("you are the QA for X"), hands over a card between roles, or asks how a feature moves from request to done. Works with Trello, GitHub or Bitbucket, and with Claude Duet, Claude Projects, Grok Build Projects, Rex or the Herdr App as the runtime.
+description: Run a project with separate agent roles (product manager, engineer, QA, code reviewer and an optional architect) that build straight on the trunk branch and pass each card on through an issue board, with a human making the final call. Use when the user wants to set up these roles for a project, asks an agent to act as one of them ("you are the QA for X"), hands over a card between roles, or asks how a feature moves from request to done. Works with Trello or Jira, GitHub or Bitbucket, and with Claude Duet, Claude Projects, Grok Build Projects, ChatGPT Dots, Rex or the Herdr App as the runtime.
 ---
 
 # Trunk-Based Multi-Role Development
@@ -16,9 +16,9 @@ This file holds the rules that are the same for every project. The specifics are
 | You need | Read |
 | --- | --- |
 | Your role | [product manager](resources/roles/product-manager.md), [architect](resources/roles/architect.md), [engineer](resources/roles/engineer.md), [QA](resources/roles/qa.md), [code reviewer](resources/roles/code-reviewer.md) |
-| The issue manager | [Trello](resources/issue-managers/trello.md) |
+| The issue manager | [Trello](resources/issue-managers/trello.md), [Jira](resources/issue-managers/jira.md) |
 | The repository | [GitHub](resources/repositories/github.md), [Bitbucket](resources/repositories/bitbucket.md) |
-| The runtime, for setup and handoffs | [Claude Duet](resources/runtimes/claude-duet.md), [Claude Projects](resources/runtimes/claude-projects.md), [Grok Build Projects](resources/runtimes/grok-build-projects.md), [Rex](resources/runtimes/rex.md), [Herdr App](resources/runtimes/herdr.md) |
+| The runtime, for setup and handoffs | [Claude Duet](resources/runtimes/claude-duet.md), [Claude Projects](resources/runtimes/claude-projects.md), [Grok Build Projects](resources/runtimes/grok-build-projects.md), [ChatGPT Dots](resources/runtimes/chatgpt-dots.md), [Rex](resources/runtimes/rex.md), [Herdr App](resources/runtimes/herdr.md) |
 | What earlier cards taught | [memory](memory/README.md): your role's file and this project's file |
 
 Then do one of these:
@@ -147,7 +147,7 @@ Any issue manager works if it can do these six things. Each file in `resources/i
 5. Add a comment.
 6. List the cards in a stage.
 
-**To add Jira or another one,** copy [trello.md](resources/issue-managers/trello.md), keep its headings, and answer each for the new tool. Add its row to the table above and its name to [config.sample.yaml](config.sample.yaml). Nothing else in this skill should need to change.
+**To add another one,** copy [trello.md](resources/issue-managers/trello.md), keep its headings, and answer each for the new tool. Add its row to the table above and its name to [config.sample.yaml](config.sample.yaml). Nothing else in this skill should need to change.
 
 ## Repository rules
 
@@ -164,7 +164,7 @@ Plain `git` does the first three on any host. Use the host's CLI or connector fo
 
 A runtime keeps the role sessions alive and carries messages between them. There are two kinds:
 
-- **Project orchestrator** (Claude Duet, Claude Projects, Grok Build Projects): each role is a chat or an agent in the app, and a handoff is a message that the app delivers. Work goes on in the cloud with your computer closed. Claude Duet is the default here.
+- **Project orchestrator** (Claude Duet, Claude Projects, Grok Build Projects, ChatGPT Dots): each role is a chat or an agent in the app, and a handoff is a message that the app delivers. Work goes on in the cloud with your computer closed. Claude Duet is the default here.
 - **Multiplexer** (Rex, Herdr App): each role is a coding agent in its own named terminal, and a handoff is a prompt typed into that terminal. Work runs on your own machine, with its tools, sign-ins and devices.
 
 **Look for the role before you create it.** The human may already have a chat, tab or panel for a role, with any coding agent in it. Use the one that has the role's name, `{product}-{role}` in a multiplexer: `shop-pm`, `shop-sde`, `shop-qa`, `shop-cr`, and `shop-arch` for the architect. Create only what is missing, and never start a second session for a role that is running.

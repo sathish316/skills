@@ -20,14 +20,14 @@ product:
 trunk: null
 
 issue_manager:
-  # A file name in resources/issue-managers/. options: trello
+  # A file name in resources/issue-managers/. options: trello | jira
   tool: null
   # Board or project link.
   board: null
   # Short prefix for card keys. SHOP gives SHOP-8. Leave unset for a tool
   # that already has keys.
   key_prefix: null
-  # Real lane or status name for each stage.
+  # Real list or status name for each stage.
   stages:
     todo: null           # example: To Do
     doing: null          # example: Doing
@@ -46,7 +46,8 @@ repository:
   access: null
 
 # A file name in resources/runtimes/.
-# options: claude-duet | claude-projects | grok-build-projects | rex | herdr
+# options: claude-duet | claude-projects | grok-build-projects |
+#          chatgpt-dots | rex | herdr
 runtime: null
 
 # When a card meets the architect list before the build.
