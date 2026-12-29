@@ -105,7 +105,7 @@ The human decides both times. "Skip the architect" and "ask the architect" alway
 - QA and the reviewer record the commit they looked at, because the trunk keeps moving.
 - Only the engineer pushes code. Another role may push a commit that changes nothing but memory files.
 
-If the trunk is protected against direct pushes, stop and ask the human. Don't work around the protection. A branch that lives less than a day and merges into the trunk still fits this flow.
+If the trunk is protected against direct pushes, stop and ask the human. Don't work around the protection. If the project wants a feature branch per card, use the branch-based-multirole-development skill instead.
 
 ## Handoff
 

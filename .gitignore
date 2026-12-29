@@ -1,4 +1,4 @@
-# trunk-based-multirole-development: this repo is public and ships only the
-# templates. Real memory files stay out of it.
-skills/trunk-based-multirole-development/memory/*/*
-!skills/trunk-based-multirole-development/memory/*/_template.md
+# trunk- and branch-based-multirole-development: this repo is public and ships
+# only the memory templates. Real memory files stay out of it.
+skills/*-based-multirole-development/memory/*/*
+!skills/*-based-multirole-development/memory/*/_template.md
