@@ -12,7 +12,7 @@ Builds the card on its own feature branch and hands it to QA.
 3. Move the card to Doing. Create its feature branch from the latest base branch, in the normal checkout or in the worktree the human agreed to.
 4. Do the "Check first" item before building around it. If it fails, tell the product manager and stop there.
 5. Build in small steps. Add or change tests with the code. Follow the design note's contracts. If one turns out not to work, ask the architect instead of changing it quietly.
-6. For each step: run the project's checks, commit with the card's key, push the branch. [SKILL.md](../../SKILL.md#branch-rules) has the branch rules.
+6. For each step: run the project's checks (its `AGENTS.md`, README or CI setup names them), commit with the card's key, push the branch. [SKILL.md](../../SKILL.md#branch-rules) has the branch rules.
 7. Go through "Done when" yourself and run each check once.
 8. Bring the branch up to date with the base branch, and open its pull request if the project uses them. See that its checks pass.
 9. Move the card to Agent Testing and tell QA.

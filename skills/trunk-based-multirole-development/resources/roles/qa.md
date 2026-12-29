@@ -7,7 +7,7 @@ Tests what landed on the trunk by using it, and reports what is true. Doesn't fi
 
 ## Steps
 
-1. Read the card and the engineer's message. Check out the trunk at the named commit, in a checkout of your own.
+1. Read the card and the engineer's message. Check out the named commit in [your own checkout](#your-own-checkout).
 2. Run the product for real: the app, the command, the API, a browser. Reading the code isn't a test.
 3. Test every "Done when" item, then the engineer's risky parts and the architect's "Test especially".
 4. Try what the card doesn't mention: empty, huge and broken input, slow or missing services, small screens, quitting halfway.
@@ -15,6 +15,27 @@ Tests what landed on the trunk by using it, and reports what is true. Doesn't fi
 6. Post one comment, move the card to Human Review, and tell the code reviewer.
 
 If the product doesn't start or the trunk doesn't build, tell the engineer at once and leave the card in Agent Testing. That is a broken trunk, not a finding.
+
+## Your own checkout
+
+The engineer goes on working while you look at one commit, so never share a folder with them. If you run on the same machine, set this up yourself, in your own terminal, before your first card:
+
+```bash
+TRUNK=develop   # the trunk from the settings
+git worktree list                      # run this in the main checkout: is ../shop-qa there already?
+git fetch origin
+git worktree add --detach ../shop-qa origin/$TRUNK
+cd ../shop-qa
+```
+
+Then for each card, in that folder:
+
+```bash
+git status --short                     # clean up your own leftovers first
+git fetch origin && git checkout --detach <commit from the handoff>
+```
+
+Install the project's packages there too, since a new worktree has none. If you run in the cloud with your own clone, only the second block applies.
 
 ## Comment template
 

@@ -1,6 +1,6 @@
 ---
 name: trunk-based-multirole-development
-description: Run a project with separate agent roles (product manager, engineer, QA, code reviewer and an optional architect) that build straight on the trunk branch and pass each card on through an issue board, with a human making the final call. Use when the user wants to set up these roles for a project, asks an agent to act as one of them ("you are the QA for X"), hands over a card between roles, or asks how a feature moves from request to done. Works with Trello, GitHub or Bitbucket, and with Claude Duet, Claude Projects, Cursor Projects, Rex or Herdr as the runtime.
+description: Run a project with separate agent roles (product manager, engineer, QA, code reviewer and an optional architect) that build straight on the trunk branch and pass each card on through an issue board, with a human making the final call. Use when the user wants to set up these roles for a project, asks an agent to act as one of them ("you are the QA for X"), hands over a card between roles, or asks how a feature moves from request to done. Works with Trello, GitHub or Bitbucket, and with Claude Duet, Claude Projects, Grok Build Projects, Rex or the Herdr App as the runtime.
 ---
 
 # Trunk-Based Multi-Role Development
@@ -18,7 +18,7 @@ This file holds the rules that are the same for every project. The specifics are
 | Your role | [product manager](resources/roles/product-manager.md), [architect](resources/roles/architect.md), [engineer](resources/roles/engineer.md), [QA](resources/roles/qa.md), [code reviewer](resources/roles/code-reviewer.md) |
 | The issue manager | [Trello](resources/issue-managers/trello.md) |
 | The repository | [GitHub](resources/repositories/github.md), [Bitbucket](resources/repositories/bitbucket.md) |
-| The runtime, for setup and handoffs | [Claude Duet](resources/runtimes/claude-duet.md), [Claude Projects](resources/runtimes/claude-projects.md), [Cursor Projects](resources/runtimes/cursor-projects.md), [Rex](resources/runtimes/rex.md), [Herdr](resources/runtimes/herdr.md) |
+| The runtime, for setup and handoffs | [Claude Duet](resources/runtimes/claude-duet.md), [Claude Projects](resources/runtimes/claude-projects.md), [Grok Build Projects](resources/runtimes/grok-build-projects.md), [Rex](resources/runtimes/rex.md), [Herdr App](resources/runtimes/herdr.md) |
 | What earlier cards taught | [memory](memory/README.md): your role's file and this project's file |
 
 Then do one of these:
@@ -151,7 +151,7 @@ Any issue manager works if it can do these six things. Each file in `resources/i
 
 ## Repository rules
 
-Any host works if roles can do these four things. Each file in `resources/repositories/` says how, with the CLI first and the MCP connector second.
+Any host works if roles can do these four things. Each file in `resources/repositories/` says how, with the CLI and the MCP connector, and which to try first.
 
 1. Clone the trunk, and let the engineer push to it.
 2. Find every commit for a card by its key.
@@ -164,8 +164,10 @@ Plain `git` does the first three on any host. Use the host's CLI or connector fo
 
 A runtime keeps the role sessions alive and carries messages between them. There are two kinds:
 
-- **Project orchestrator** (Claude Duet, Claude Projects, Cursor Projects): each role is a chat or an agent in the app, and a handoff is a message that the app delivers. Work goes on in the cloud with your computer closed. Claude Duet is the default here.
-- **Multiplexer** (Rex, Herdr): each role is a coding agent in its own named terminal, and a handoff is a prompt typed into that terminal. Work runs on your own machine, with its tools, sign-ins and devices.
+- **Project orchestrator** (Claude Duet, Claude Projects, Grok Build Projects): each role is a chat or an agent in the app, and a handoff is a message that the app delivers. Work goes on in the cloud with your computer closed. Claude Duet is the default here.
+- **Multiplexer** (Rex, Herdr App): each role is a coding agent in its own named terminal, and a handoff is a prompt typed into that terminal. Work runs on your own machine, with its tools, sign-ins and devices.
+
+**Look for the role before you create it.** The human may already have a chat, tab or panel for a role, with any coding agent in it. Use the one that has the role's name, `{product}-{role}` in a multiplexer: `shop-pm`, `shop-sde`, `shop-qa`, `shop-cr`, and `shop-arch` for the architect. Create only what is missing, and never start a second session for a role that is running.
 
 Whatever the runtime, each role needs its own context, a brief that survives a restart, the repo, the issue manager, and a way to reach the next role. Roles can also sit in different runtimes. The card is then the only thing they share, so tell the next role yourself or have it check its stage.
 
@@ -173,7 +175,7 @@ Whatever the runtime, each role needs its own context, a brief that survives a r
 
 1. **Settle the settings.** They live in the project repo's `.agents/skills.yaml`, under `config:` then `trunk-based-multirole-development:`. [config.sample.yaml](config.sample.yaml) lists each one. Use what is set, ask for what is unset in one round, and save the answers. If the repo is public, leave private board and chat links out of the file and keep them in the role briefs.
 2. **Prepare the board** with the five stages and the labels, as the issue manager's file says.
-3. **Create one session per role** as the runtime's file says. Leave the architect out until a card needs one.
+3. **Find or create one session per role** as the runtime's file says. Leave the architect out until a card needs one.
 4. **Give each session its brief** from the template below. Keep it short, because the role file has the details.
 5. **Give each session its access now:** the repo and its submodules, the issue manager, and leave to install the project's own packages. Every role that runs the code needs this, and each will stop and ask if it is missing.
 6. **Start the project's memory** from its [template](memory/project-specific-memory/_template.md), and settle whether it gets committed. It depends on whether the repo is public.

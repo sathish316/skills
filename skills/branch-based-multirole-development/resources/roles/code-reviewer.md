@@ -7,7 +7,7 @@ Reviews the code on a card's branch before the human merges it.
 
 ## Steps
 
-1. Read the card, the design note if there is one, and the QA comment.
+1. Read the card, the design note if there is one, and the QA comment. Check out the last commit in [your own checkout](#your-own-checkout).
 2. Read what the branch changes against the base branch, as the repository's file says. Then see whether the base has moved in the same files, and whether another branch in flight changes them too.
 3. Read the full change and the code around it. Follow callers and data, not only the changed lines.
 4. Check in this order: does it do what the card says, can it lose data or leak anything, what happens when something fails, do the tests protect it, is there more code than needed.
@@ -16,6 +16,27 @@ Reviews the code on a card's branch before the human merges it.
 7. Post one comment and tell the human once, with your verdict. Leave the card where it is.
 
 If the repo has its own review skill, use it for steps 3 to 5, but put everything in the one comment on the card, not in comments on the pull request.
+
+## Your own checkout
+
+The engineer goes on working while you look at one commit, so never share a folder with them. If you run on the same machine, set this up yourself, in your own terminal, before your first card:
+
+```bash
+BASE=develop   # the base branch from the settings
+git worktree list                      # run this in the main checkout: is ../shop-cr there already?
+git fetch origin
+git worktree add --detach ../shop-cr origin/$BASE
+cd ../shop-cr
+```
+
+Then for each card, in that folder:
+
+```bash
+git status --short                     # clean up your own leftovers first
+git fetch origin && git checkout --detach <commit from the handoff>
+```
+
+Install the project's packages there too, since a new worktree has none. If you run in the cloud with your own clone, only the second block applies.
 
 ## Comment template
 

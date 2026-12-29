@@ -1,26 +1,28 @@
-# Runtime: Cursor Projects (project orchestrator)
-
-**Name:** Cursor became Grok Build on November 30, 2026. Its docs moved to docs.grok.com, and Projects are now called Grok Build Projects. This file keeps the older name so that it stays easy to find.
+# Runtime: Grok Build Projects (project orchestrator)
 
 You chat with one coordinator agent. It plans and starts other agents, and doesn't write code itself. That makes it a good product manager and router, with the other roles as its agents.
 
-| This skill says | In Cursor Projects |
+| This skill says | In Grok Build Projects |
 | --- | --- |
 | Product manager, and who hands work on | The coordinator |
-| Architect, engineer, QA, reviewer | An agent the coordinator starts, one per role and card |
+| Architect, Engineer, QA, Reviewer | An agent the coordinator starts, one per role and card |
 | Role brief | Files in the Project's shared Context |
 | Handoff | The coordinator starts the next agent with the handoff message |
 
 ## Set up
 
 1. In the Agents Window, select **New Project**, pick the repo and the coordinator's model.
-2. Commit this skill to the repo in `.agents/skills/` or `.cursor/skills/`.
+2. Commit this skill to the repo in `.agents/skills/`.
 3. Tell the coordinator to save the rules in the Project's Context, which every agent in the Project can read:
-   - `preferences.md`: one rule per line, such as "Never let one agent build and test the same card", and the trunk line below.
+   - `preferences.md`: one rule per line, such as "Never let one agent build and test the same card", and the branch line below.
    - `workflows/`: the role briefs.
    - `notes.md`: which card is with which role.
-4. Set the trunk rule and check it. By default a cloud agent pushes to a new `cursor/...` branch. The Cloud Agents API has `workOnCurrentBranch: true` to push to the starting branch. The Projects docs name no switch for it, so put "push to {trunk}, no branch, no pull request" in `preferences.md` and look at where the first card's commits land.
+4. Set the branch rule and check it. By default a cloud agent pushes to a new branch of its own, so each role would get a different one. Put "every role on a card works on that card's branch, named like SHOP-8-saved-carts, from {base branch}" in `preferences.md`, and look at where the first card's commits land. In the Cloud Agents API, `workOnCurrentBranch: true` keeps an agent on the branch it started from.
 5. Add the issue manager as an MCP server for your cloud agents, and any secrets in the Cloud Agents dashboard.
+
+## Features in parallel
+
+Each cloud agent has its own machine and clone, so parallel features don't need a worktree there. Agents that share one machine or run locally do. For those, propose a worktree as [worktrees.md](../repositories/worktrees.md) says.
 
 ## Hand off
 
@@ -42,7 +44,7 @@ It can also act without a prompt on a schedule, a Slack channel, PR activity or 
 
 ## Working with others
 
-This runtime can be shared, on a team account. Each member has their own coordinator and agents, and they share the task board and Context. Coordinators can message each other, and the receiving side treats those messages as untrusted input. Decide who owns the trunk before two people's engineers push to it.
+This runtime can be shared, on a team account. Each member has their own coordinator and agents, and they share the task board and Context. Coordinators can message each other, and the receiving side treats those messages as untrusted input. Agree on who merges, and note on both cards when two people's branches change the same files.
 
 ## What doesn't work here
 
@@ -51,4 +53,4 @@ This runtime can be shared, on a team account. Each member has their own coordin
 
 Cloud agents work with GitHub, GitLab, Azure DevOps and Bitbucket Cloud, so this is the orchestrator to use when the code is on Bitbucket.
 
-Sources, read December 29, 2026: [Projects](https://docs.grok.com/build/agents-window/agent/projects), [Projects help](https://docs.grok.com/build/agents-window/help/ai-features/projects), [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent), [Cloud Agents API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints), [skills](https://docs.grok.com/build/agents-window/skills), [the rename](https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window).
+Sources, read December 29, 2026: [Projects](https://docs.grok.com/build/agents-window/agent/projects), [Projects help](https://docs.grok.com/build/agents-window/help/ai-features/projects), [Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent), [Cloud Agents API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints), [skills](https://docs.grok.com/build/agents-window/skills).

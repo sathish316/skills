@@ -1,11 +1,11 @@
 # Runtime: Rex (multiplexer)
 
-[Rex](https://www.superlogical.com/rex) is Superlogical's terminal with a built-in multiplexer. A Rex server runs the terminals and keeps them alive, and apps or the `rex` command connect to it. Each role is a coding agent in its own labeled terminal.
+[Rex](https://www.superlogical.com/rex) is Superlogical's terminal with a built-in multiplexer. A Rex server runs the terminals and keeps them alive, and apps or the `rex` command connect to it. Each role is a coding agent in its own named tab or panel.
 
 | This skill says | In Rex |
 | --- | --- |
 | Project | A session, such as `shop` |
-| Role session | A terminal (Rex says block) in its own tab, labeled with the role |
+| Role session | A tab or a panel named `shop-pm`, `shop-sde`, `shop-qa` or `shop-cr`, with any coding agent in it |
 | Role brief | The agent's first prompt |
 | Handoff | `rex send --submit` into the next role's terminal |
 
@@ -15,37 +15,45 @@ The commands below come from Rex's docs and haven't been tried in this flow yet.
 
 1. Install Rex on the machine that has the code. On Linux you get the server and the `rex` command. The docs list no Linux desktop app.
 2. Run `rex skill setup` once. It teaches Claude Code, Codex, OpenCode, Pi and Antigravity CLI the `rex` commands, and for some of them adds a hook that tells the agent which terminal it is in.
-3. Give each role its own checkout, since QA and the reviewer look at older commits while the engineer works:
+3. **See what is already there.** The session may already have tabs or panels for the roles, with any coding agent in them. Use those, and create only what is missing:
 
    ```bash
-   TRUNK=develop
+   rex ls                     # is there a session named shop?
+   rex window ls -s shop      # its tabs (Rex says window)
+   rex block ls -s shop       # its panels (Rex says block)
+   ```
+
+   The names are `shop-pm`, `shop-sde`, `shop-qa` and `shop-cr`, on the tab or on the panel. If a role runs under another name, rename it: `rex window rename -s shop <old> shop-qa` for a tab, `rex block rename -s shop <old> shop-qa` for a panel.
+
+4. Create the missing ones. `claude` stands for any coding agent, and it can differ per role:
+
+   ```bash
    cd ~/src/shop
-   git fetch origin
-   git worktree add --detach ../shop-qa origin/$TRUNK
-   git worktree add --detach ../shop-cr origin/$TRUNK
+   rex new shop --window shop-pm --cwd "$PWD" -- claude          # only if there is no session
+   rex window new -s shop --focus=false --cwd "$PWD" shop-sde -- claude
+   rex window new -s shop --focus=false --cwd "$PWD" shop-qa  -- claude
+   rex window new -s shop --focus=false --cwd "$PWD" shop-cr  -- claude
    ```
 
-4. Start the session, then one labeled terminal per role:
-
-   ```bash
-   rex new shop --cwd ~/src/shop
-   rex run -s shop --label pm  --focus=false --cwd ~/src/shop    -- claude
-   rex run -s shop --label sde --focus=false --cwd ~/src/shop    -- claude
-   rex run -s shop --label qa  --focus=false --cwd ~/src/shop-qa -- claude
-   rex run -s shop --label cr  --focus=false --cwd ~/src/shop-cr -- claude
-   ```
-
-5. Send each its brief: `rex send --submit -s shop -b qa "$(cat briefs/qa.md)"`.
+5. Send each its brief, as in [Hand off](#hand-off). QA and the reviewer run in their own terminals, so each sets up its own worktree first, as [qa.md](../roles/qa.md#your-own-checkout) and [code-reviewer.md](../roles/code-reviewer.md#your-own-checkout) say.
 
 ## Hand off
 
 ```bash
-rex capture -s shop -b qa --trim                       # is it free, or at a question?
-rex send --submit -s shop -b qa "$(cat handoff.md)"    # paste and press Enter
+# shop-qa is a tab
+rex capture -s shop -w shop-qa --trim                       # is it free, or at a question?
+rex send --submit -s shop -w shop-qa "$(cat handoff.md)"    # paste and press Enter
+
+# shop-qa is a panel inside a tab
+rex capture -s shop -b shop-qa --trim
+rex send --submit -s shop -b shop-qa "$(cat handoff.md)"
 ```
 
+This types into whatever agent runs there, so it doesn't matter which one it is.
+
+- **Which one is it?** `rex window ls -s shop` and `rex block ls -s shop` show it. If a tab holds several panels, name the role's panel and use `-b`, or the text may land in the wrong one.
 - **Look before you send.** Typed text goes to whatever is on screen. If the next role is at a permission question, your message could answer it. Leave the card in its stage and tell the human.
-- **Always use `-s` and `-b`.** Without them a command acts on your own terminal. If two things match a label, Rex changes nothing and exits with status 3.
+- **Always use `-s`, with `-w` or `-b`.** Without them a command acts on your own terminal. If nothing or two things match a name, Rex changes nothing and exits with status 3.
 - **Don't use `rex wait` for a handoff.** It waits for the program to exit, and an agent stays open after a turn.
 - Agents can report working, blocked, done or error to Rex, shown on the tab. From the command line, `rex events -s shop --json` prints each change as it happens. The docs list no command that asks for the current state.
 

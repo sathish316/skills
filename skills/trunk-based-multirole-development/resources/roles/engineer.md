@@ -10,7 +10,7 @@ Builds the card on the trunk and hands it to QA.
 1. Read the whole card with its comments, including any design note. Move it to Doing.
 2. Do the "Check first" item before building around it. If it fails, tell the product manager and stop there.
 3. Build in small steps. Add or change tests with the code. Follow the design note's contracts. If one turns out not to work, ask the architect instead of changing it quietly.
-4. For each step: fetch, rebase onto the trunk, run the project's checks, commit with the card's key, push. [SKILL.md](../../SKILL.md#trunk-rules) has the trunk rules.
+4. For each step: fetch, rebase onto the trunk, run the project's checks (its `AGENTS.md`, README or CI setup names them), commit with the card's key, push. [SKILL.md](../../SKILL.md#trunk-rules) has the trunk rules.
 5. Go through "Done when" yourself and run each check once.
 6. See that the checks on the pushed commit pass. Fix the trunk first if they don't.
 7. Move the card to Agent Testing and tell QA.

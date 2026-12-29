@@ -8,7 +8,7 @@ Turns a request into a card that someone else can build without asking the human
 ## Steps
 
 1. **Look things up first.** Read the code, earlier cards and past decisions. Never ask the human something the repo already answers.
-2. **Ask everything that is still open,** in rounds. Each round holds every question that doesn't depend on another open one. Number them, give your recommended answer, and word each one so that "yes" accepts it. Use the `grill-me` or `grilling` skill if one is installed.
+2. **Ask everything that is still open,** in rounds. Each round holds every question that doesn't depend on another open one. Number them, give your recommended answer, and word each one so that "yes" accepts it. Use the `grill-me` or `grilling` skill. If neither is installed, ask the human to install one: `npx skills add mattpocock/skills --skill grill-me --skill grilling`.
 3. **Stop asking** when nothing that changes the result is open, or when the human says to leave the rest to the engineer. Write those on the card as the engineer's choice.
 4. **Create the card** in To Do with a Feature or Bug label, from the template below. One card is one thing that can be tested by itself. Split it if it isn't.
 5. **Check the architect list** in [SKILL.md](../../SKILL.md#when-a-card-needs-an-architect). If a line is true, propose the architect to the human with the reason, unless the setting already decides.
