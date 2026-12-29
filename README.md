@@ -188,6 +188,10 @@ Captures the real running app for a PR — screenshots (before/after) for static
 
 Together, pdlc-pr-reviewer (judge the code), pdlc-qa (prove it works), and pdlc-demo (show it working) cover the review side of a PR; each writes only its own review or PR-description section and keeps the rest, so they compose without clobbering each other.
 
+7. trunk-based-multirole-development
+
+Runs a project with separate agent roles (product manager, engineer, QA, code reviewer, and an optional architect) that build straight on the trunk and pass each card on through an issue board, while you make the final call. The rules are the same for any project, and the specifics sit in `resources/`: one file per role, plus Trello, GitHub and Bitbucket, and the runtimes Claude Duet, Claude Projects, Cursor Projects, Rex and Herdr. Add a file to support another tool, such as Jira. Settings live in `.agents/skills.yaml` as described above.
+
 # Resources
 
 Other similar skills resources:
