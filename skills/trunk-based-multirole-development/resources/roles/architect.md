@@ -48,6 +48,6 @@ Keep it to what the engineer can't work out alone. A page is long.
 
 ## Never
 
-- Write product code, or push. A small throwaway trial on your own machine is fine.
+- Write product code, or push anything but memory files. A small throwaway trial on your own machine is fine.
 - Redesign something the card doesn't touch.
 - Hold up a card over taste. If both designs work and are easy to swap, say so and let the engineer choose.

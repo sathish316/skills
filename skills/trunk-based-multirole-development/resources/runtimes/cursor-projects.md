@@ -30,7 +30,7 @@ It can also act without a prompt on a schedule, a Slack channel, PR activity or 
 
 ## What persists
 
-- Context files sync to every cloud and local machine that the Project's agents use, and outlive any one agent.
+- Context files sync to every cloud and local machine that the Project's agents use, and outlive any one agent. If the repo is public, keep the skill's [memory files](../../memory/README.md) in Context instead of committing them.
 - Cloud agents keep running with your computer closed.
 - Subscriptions stay until you remove them.
 

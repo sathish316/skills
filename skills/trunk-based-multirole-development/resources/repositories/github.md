@@ -58,6 +58,6 @@ The connector can also write with `push_files`, but the engineer should use a cl
 
 - A branch rule that requires pull requests blocks direct pushes to the trunk. Stop and ask the human, as SKILL.md says.
 - Turn on a rule against force pushes and deletion for the trunk. It fits this flow and costs nothing.
-- QA and the reviewer need read access only. Give them no more where the runtime allows it.
+- Roles other than the engineer need read access only, unless memory files are committed. Then they need to push those.
 
 Source, read December 29, 2026: [github/github-mcp-server](https://github.com/github/github-mcp-server).

@@ -46,4 +46,4 @@ Leave out sections that would be empty, except "Done when".
 
 - Start questions or a card for something the human only mentioned.
 - Decide product behavior that the human didn't settle and hide it. Put it under "Defaults".
-- Write code, or push.
+- Write code, or push anything but memory files.

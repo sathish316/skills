@@ -70,6 +70,7 @@ herdr agent prompt shop-qa "$(cat handoff.md)"
 - Detach with `ctrl+b q` and everything keeps running. `herdr` attaches again.
 - After a server restart the layout comes back, but the processes don't. Agents with a current integration, such as Claude Code and Codex, resume their conversation. Others start as a plain shell, so start the agent and send its brief again.
 - An agent's name is cleared when it exits. Check `herdr agent list` after a restart, and use `herdr agent rename` if a name is missing.
+- Each checkout has its own copy of a skill that is installed in the repo. Commit and fetch its [memory files](../../memory/README.md) to share them, or install the skill in your home folder so that all roles use one copy.
 - Nothing runs while the machine is off or asleep.
 
 ## What needs you

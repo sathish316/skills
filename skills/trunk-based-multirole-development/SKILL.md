@@ -19,11 +19,12 @@ This file holds the rules that are the same for every project. The specifics are
 | The issue manager | [Trello](resources/issue-managers/trello.md) |
 | The repository | [GitHub](resources/repositories/github.md), [Bitbucket](resources/repositories/bitbucket.md) |
 | The runtime, for setup and handoffs | [Claude Duet](resources/runtimes/claude-duet.md), [Claude Projects](resources/runtimes/claude-projects.md), [Cursor Projects](resources/runtimes/cursor-projects.md), [Rex](resources/runtimes/rex.md), [Herdr](resources/runtimes/herdr.md) |
+| What earlier cards taught | [memory](memory/README.md): your role's file and this project's file |
 
 Then do one of these:
 
 - **Set up a project:** follow [Set up a project](#set-up-a-project).
-- **Work as a role:** read your role file, take the card, finish with its handoff.
+- **Work as a role:** read your role file and the memory, take the card, finish with its handoff.
 - **Explain the flow:** answer from [The flow](#the-flow).
 
 ## The flow
@@ -102,7 +103,7 @@ The human decides both times. "Skip the architect" and "ask the architect" alway
 - If the trunk breaks, repairing it comes before any other card. Fix it at once, or revert your own commit with a new commit.
 - One card is built at a time per repo. Later cards may depend on it, so finish or park it first.
 - QA and the reviewer record the commit they looked at, because the trunk keeps moving.
-- Only the engineer pushes.
+- Only the engineer pushes code. Another role may push a commit that changes nothing but memory files.
 
 If the trunk is protected against direct pushes, stop and ask the human. Don't work around the protection. A branch that lives less than a day and merges into the trunk still fits this flow.
 
@@ -123,6 +124,17 @@ Result goes: as one comment on the card
 ```
 
 When you receive one, open the card first. If its stage or commits don't match the message, go by the card. If the work is already done, do nothing.
+
+## Memory
+
+`memory/` in this skill's folder keeps what the roles learn between cards. The rules for reading, writing and saving it are in [memory/README.md](memory/README.md).
+
+- `role-specific-memory/` has one file per role: how to do that job better on any project.
+- `project-specific-memory/` has one file per project: what every role should know about it.
+
+Read both at the start of a card. After your handoff, add a line only if it would make the next card go better. Decisions about a card stay on the card.
+
+Two things to watch: updating or reinstalling the skill wipes this folder, so copy the memory out first. And in a public repo, don't commit memory files.
 
 ## Issue manager rules
 
@@ -164,11 +176,13 @@ Whatever the runtime, each role needs its own context, a brief that survives a r
 3. **Create one session per role** as the runtime's file says. Leave the architect out until a card needs one.
 4. **Give each session its brief** from the template below. Keep it short, because the role file has the details.
 5. **Give each session its access now:** the repo and its submodules, the issue manager, and leave to install the project's own packages. Every role that runs the code needs this, and each will stop and ask if it is missing.
-6. **Try one small card** from request to Human Review before sending real work.
+6. **Start the project's memory** from its [template](memory/project-specific-memory/_template.md), and settle whether it gets committed. It depends on whether the repo is public.
+7. **Try one small card** from request to Human Review before sending real work.
 
 ```text
 You are the {role} of {product}: {one line on what it is}.
 Use the trunk-based-multirole-development skill and follow resources/roles/{role file}.
+Read its memory for your role and for this project before each card.
 
 Where things are
 - Repo: {link}, trunk: {branch}

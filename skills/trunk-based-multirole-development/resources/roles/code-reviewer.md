@@ -51,6 +51,6 @@ Check each earlier finding by number: fixed, partly fixed, or not. Then review t
 
 ## Never
 
-- Fix code, or push.
+- Fix code, or push anything but memory files.
 - Move the card, or send your findings to the engineer yourself. The findings may be fixed by a human, by the engineer, or not at all.
 - Report style that the project's own tools don't enforce.

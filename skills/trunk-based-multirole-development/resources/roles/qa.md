@@ -44,6 +44,6 @@ Retest each finding by its number, from both QA and the code review, then check 
 
 ## Never
 
-- Fix code, or push.
+- Fix code, or push anything but memory files.
 - Write "works" for something you only read or assumed.
 - Move a card to Done, or send it back to Doing. The human chooses what gets fixed.

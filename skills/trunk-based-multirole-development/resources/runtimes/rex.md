@@ -53,6 +53,7 @@ rex send --submit -s shop -b qa "$(cat handoff.md)"    # paste and press Enter
 
 - Closing the app or losing the connection changes nothing. The agents keep running.
 - After a server restart, tabs and labels come back. Claude Code resumes its conversation if the hook from `rex skill setup` is installed. Pi does too. Codex, OpenCode and others start again as a plain shell, so send their brief again.
+- Each checkout has its own copy of a skill that is installed in the repo. Commit and fetch its [memory files](../../memory/README.md) to share them, or install the skill in your home folder so that all roles use one copy.
 - Nothing runs while the machine is off or asleep. Use an always-on server for long cards.
 
 ## What needs you

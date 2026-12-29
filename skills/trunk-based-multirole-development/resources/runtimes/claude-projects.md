@@ -35,7 +35,7 @@ A project in Claude Code is one conversation with a coordinator that starts a th
 ## What persists
 
 - Project instructions reach every new thread, not threads already running.
-- Every cloud thread reads the project memory's index when it starts. Memory is shared by all roles in the project.
+- Every cloud thread reads the project memory's index when it starts. That memory is shared by all roles, so keep what one role learns in [its own memory file](../../memory/README.md). Each thread is a fresh clone, so those files last only if they are committed.
 - A thread's sandbox pauses between turns and may come back as a fresh clone. Commit and push, or uncommitted work can be lost.
 - A thread with no activity for a week is marked resolved. You can reopen it.
 

@@ -26,7 +26,7 @@ Claude Duet is designed to ask before it messages one of your sessions, tasks or
 ## What persists
 
 - Channels, their instructions and tasks stay. Claude keeps working after you close the app.
-- **All channels share one memory.** Keep what defines a role in that channel's instructions and not in memory, or the roles start to blend. The same goes for decisions about a card: they belong on the card.
+- **All channels share one memory.** Keep what defines a role in that channel's instructions, and what it learns in [its own memory file](../../memory/README.md), or the roles start to blend. Channels work in the cloud, so memory files last only if they are committed. The same goes for decisions about a card: they belong on the card.
 
 ## What needs you
 
