@@ -194,7 +194,7 @@ Runs a project with separate agent roles (product manager, engineer, QA, code re
 
 8. branch-based-multirole-development
 
-The same roles, board, tools and runtimes as trunk-based-multirole-development, but nothing goes straight to `main`, `develop` or trunk. Each card gets its own feature branch and pull request, and you merge. When a second feature starts while one is in flight, the engineer asks you first and proposes a worktree, made with [Worktrunk](https://worktrunk.dev) (`wt`) by default.
+The same roles, board, tools and runtimes as trunk-based-multirole-development, but nothing goes straight to `main`, `develop` or trunk. Each card gets its own feature branch. The engineer opens its pull request, every handoff after that carries the link, the code reviewer comments inline on it, and you merge. When a second feature starts while one is in flight, the engineer asks you first and proposes a worktree, made with [Worktrunk](https://worktrunk.dev) (`wt`) by default.
 
 # Resources
 

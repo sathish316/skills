@@ -60,7 +60,7 @@ rex capture -s shop -b shop-qa --trim
 rex send --submit -s shop -b shop-qa "$(cat handoff.md)"
 ```
 
-This types into whatever agent runs there, so it doesn't matter which one it is.
+`handoff.md` is the message from [SKILL.md](../../SKILL.md#handoff), pull request link included. The command types it into whatever agent runs there, so it doesn't matter which one it is.
 
 - **Which one is it?** `rex window ls -s shop` and `rex block ls -s shop` show it. If a tab holds several panels, name the role's panel and use `-b`, or the text may land in the wrong one.
 - **Look before you send.** Typed text goes to whatever is on screen. If the next role is at a permission question, your message could answer it. Leave the card in its stage and tell the human.

@@ -23,9 +23,6 @@ base_branch: null
 branch:
   # {key} and {slug} are replaced. example: "{key}-{slug}"
   name_pattern: null
-  # Open a pull request when a card goes to QA.
-  # options: true | false
-  pull_request: null
 
 worktree:
   # What to do when a second feature starts while one is in flight.

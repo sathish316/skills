@@ -23,7 +23,7 @@ Each channel is still one role. If the engineer's channel has more than one feat
 
 ## Hand off
 
-Put the next channel in the role's brief by name and link, with the instruction to message it. The sending role then does it at the end of each card.
+Put the next channel in the role's brief by name and link, with the instruction to message it. The sending role then does it at the end of each card. Ask for the pull request link in the same line, like "message #qa-shop with the card link and the pull request link".
 
 Claude Duet is designed to ask before it messages one of your sessions, tasks or projects, unless you choose to always allow it. If a card stops at a handoff, look for that question in the sending channel. Rules are in **Settings > Rules**.
 

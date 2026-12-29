@@ -51,7 +51,7 @@ wt remove SHOP-9-gift-cards                                # after it is merged
 ```
 
 - **Name the base every time.** Without `--base`, the branch starts from the repo's default branch, which may not be your base branch.
-- **A branch built on another card's branch** merges after it. Open its pull request against that branch, or tell the human to merge the other one first.
+- **A branch built on another card's branch** merges after it. Open its pull request against that branch, and tell the human to merge the other one first.
 - **The folder** is `../<repo>.<branch>` unless the human's Worktrunk settings say otherwise.
 - **An agent's shell usually isn't moved.** Without shell integration, `wt switch` creates the worktree but can't change the folder. Ask for the path, then work there:
 

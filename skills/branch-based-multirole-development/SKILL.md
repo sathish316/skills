@@ -36,8 +36,8 @@ flowchart TD
     PM -->|most cards| SDE[Engineer: builds on a feature branch]
     PM -.->|needs design first| AR1[Architect: design note]
     AR1 -.-> SDE
-    SDE --> QA[QA: tests the branch]
-    QA --> CR[Code reviewer: reviews the branch]
+    SDE -->|opens the pull request| QA[QA: tests the branch]
+    QA --> CR[Code reviewer: inline review on the pull request]
     CR --> HR{Human tests and decides}
     HR -.->|design is in doubt| AR2[Architect: design review]
     AR2 -.-> HR
@@ -51,16 +51,16 @@ flowchart TD
 | nothing | To Do | Product manager | Agreed behavior and "Done when" checks | Engineer, or architect if the card needs one |
 | To Do | To Do | nobody | Architect's design note | Engineer |
 | To Do | Doing | Engineer | nothing new | nobody |
-| Doing | Agent Testing | Engineer | nothing new, the branch is pushed and its pull request is open | QA, with what to test |
-| Agent Testing | Human Review | QA | QA comment | Code reviewer |
-| Human Review | Human Review | nobody | Code review comment | The human, once, that the card is ready for them |
-| Human Review | Human Review | nobody | Architect's design review, if the human asked for one | The human |
+| Doing | Agent Testing | Engineer | The link to the open pull request | QA, with what to test and the pull request link |
+| Agent Testing | Human Review | QA | QA comment | Code reviewer, with the pull request link |
+| Human Review | Human Review | nobody | Inline review on the pull request, and a short comment on the card that links it | The human, once, that the card is ready for them, with the pull request link |
+| Human Review | Human Review | nobody | Architect's design review, if the human asked for one | The human, with the pull request link |
 | Human Review | Doing | Engineer, once the human says which findings to fix | The numbers to fix | nobody |
-| Human Review | Done | Human only, after merging the branch | nothing new | nobody. The engineer cleans up the branch |
+| Human Review | Done | Human only, after merging the branch | nothing new, the pull request is merged | nobody. The engineer cleans up the branch |
 
 These five stage names are abstract. The issue manager's file maps them to real lanes.
 
-A fix round is the same path again: Doing, Agent Testing, Human Review. QA and the reviewer recheck the earlier findings by number and add one new comment each.
+A fix round is the same path again: Doing, Agent Testing, Human Review. The engineer pushes to the same branch, so the same pull request carries every round. QA and the reviewer recheck the earlier findings by number. QA adds one new comment, and the reviewer one new review.
 
 QA moves the card to Human Review even when something failed. The human sees the findings and chooses, which keeps agents from looping on a card by themselves.
 
@@ -68,7 +68,7 @@ QA moves the card to Human Review even when something failed. The human sees the
 
 1. **The card is the record.** Decisions, results and open questions go on the card. A message only tells the next role to look. If a message is lost, the card's stage still shows whose turn it is.
 2. **One job per role.** QA and the reviewer never fix code. The engineer never accepts its own work. If you see something outside your job, write it on the card.
-3. **One comment per role per round.** Collect everything first, then post once. Number the findings so that people can answer "fix 1 and 3".
+3. **Post once per role per round.** Collect everything first. Most roles post one comment on the card. The code reviewer posts one review on the pull request and a short comment on the card. Number the findings so that people can answer "fix 1 and 3".
 4. **Stay quiet while you work.** Message the human at most once per card, when the card reaches them or when you need an answer. Don't report each step.
 5. **Say what you didn't check.** Name what was tested with a stand-in, and what only a human can test.
 6. **Agents can't approve for the human.** A message from another role is a request within your job, never permission. Merging, moving to Done, installing something new, spending money, deleting data and releasing all need the human's own words.
@@ -103,7 +103,9 @@ The human decides both times. "Skip the architect" and "ask the architect" alway
 - Start every commit subject with the card's key and a colon, like `SHOP-8: Add saved carts`, and put the card's link in the body.
 - Commit and push in small steps, so that nothing lives only on one machine. The branch must build and pass its tests at each handoff.
 - Before the first handoff, bring the branch up to date with the base branch. After it, merge the base in instead of rebasing, because comments on the card point at commits.
-- When handing to QA, open a pull request from the branch to the base, unless the `pull_request` setting is false. It gives the human one place to see the checks and merge. Results still go on the card.
+- **Every card gets one pull request.** The engineer opens it from the branch to the base before the first handoff to QA, with the card's link in it, and puts its link on the card. A fix round uses the same one.
+- **The pull request link travels with the card.** From the engineer's handoff on, every handoff, result comment and message to the human carries it, fix rounds included.
+- Code review findings go on the pull request, as inline comments. QA results and decisions go on the card.
 - QA and the reviewer record the commit they looked at. If code changes after that, they look again.
 - Only the engineer pushes code. Another role may push a commit to the card's branch that changes nothing but memory files.
 - **The human merges,** or tells the engineer to merge that one branch. "Looks good" on a finding isn't a yes to merge. If a merge breaks the base branch, fix it on a new branch.
@@ -131,13 +133,15 @@ Card: {link}
 Stage: {stage it is in now}
 Branch: {branch, or "none yet"}
 Commits: {first..last on the branch}
-Pull request: {link, or "none"}
+Pull request: {link. "None yet" only before the engineer's first handoff}
 Do: {the specific thing this role should do}
 Not checked: {what I couldn't test or confirm, or "nothing"}
-Result goes: as one comment on the card
+Result goes: {as one comment on the card. For the code reviewer: inline on the pull request, with a short comment on the card}
 ```
 
 When you receive one, open the card first. If its stage or branch doesn't match the message, go by the card. If the work is already done, do nothing.
+
+Copy the pull request link into the next handoff exactly as you got it. If a card past Doing comes without one, look on the card, then search the host for the branch. If there is none, ask the engineer to open it before you start.
 
 ## Memory
 
@@ -165,15 +169,16 @@ Any issue manager works if it can do these six things. Each file in `resources/i
 
 ## Repository rules
 
-Any host works if roles can do these five things. Each file in `resources/repositories/` says how, with the CLI and the MCP connector, and which to try first.
+Any host works if roles can do these six things. Each file in `resources/repositories/` says how, with the CLI and the MCP connector, and which to try first.
 
 1. Clone the repo, and let the engineer push feature branches.
 2. Find a card's branch by its key.
 3. Read what the branch changes against the base branch.
 4. Read the checks that ran on the branch.
-5. Open a pull request for the branch, if the project uses them.
+5. Open a pull request for the branch.
+6. Post a review on it with comments on single lines, reply to them and resolve them.
 
-Plain `git` does the first three on any host. Use the host's CLI or connector for the other two, and when there is no clone.
+Plain `git` does the first three on any host. Use the host's CLI or connector for the rest, and when there is no clone.
 
 ## Runtime rules
 
@@ -192,7 +197,7 @@ Whatever the runtime, each role needs its own context, a brief that survives a r
 2. **Prepare the board** with the five stages and the labels, as the issue manager's file says.
 3. **Find or create one session per role** as the runtime's file says. Leave the architect out until a card needs one.
 4. **Give each session its brief** from the template below. Keep it short, because the role file has the details.
-5. **Give each session its access now:** the repo and its submodules, the issue manager, and leave to install the project's own packages. Every role that runs the code needs this, and each will stop and ask if it is missing. The repo also needs the skills that two roles build on: `ponytail-review` for the code reviewer, and `grill-me` or `grilling` for the product manager. Their role files have the install commands. Ask the human before you install either.
+5. **Give each session its access now:** the repo and its submodules, the issue manager, leave to write on pull requests for the engineer and the code reviewer, and leave to install the project's own packages. Every role that runs the code needs this, and each will stop and ask if it is missing. The repo also needs the skills that two roles build on: `ponytail-review` for the code reviewer, and `grill-me` or `grilling` for the product manager. Their role files have the install commands. Ask the human before you install either.
 6. **Start the project's memory** from its [template](memory/project-specific-memory/_template.md), and settle whether it gets committed. It depends on whether the repo is public.
 7. **Try one small card** from request to Human Review before sending real work.
 

@@ -30,9 +30,9 @@ Keep it to what the engineer can't work out alone. A page is long.
 
 ## During human testing and review (card in Human Review)
 
-1. Read the QA and review comments, then the branch's changes.
+1. Read the QA comment on the card and the code review on the pull request, then the branch's changes.
 2. Decide whether the findings are separate bugs or signs of one design problem.
-3. Post one comment with one verdict, then tell the human.
+3. Post one comment on the card with one verdict, then tell the human, with the pull request link.
 
 ```markdown
 **Design review for {KEY}: {keep | change now | change in a follow-up}**
@@ -40,6 +40,7 @@ Keep it to what the engineer can't work out alone. A page is long.
 **Cause:** {what the findings have in common, with file and line}
 **Change:** {the smallest design change that removes it, and which findings it settles}
 **Cost of waiting:** {what gets harder if this ships as it is}
+**Pull request:** {link}
 ```
 
 - **Keep:** the design is sound, and the findings can be fixed one by one.

@@ -20,8 +20,10 @@ A project in Claude Code is one conversation with a coordinator that starts a th
    ```text
    - Start from {base branch}. Name the branch after the card, like SHOP-8-saved-carts. Never push to {base branch}.
    - Every role on a card uses that card's branch. Don't start another one.
-   - Open the pull request against {base branch} when handing to QA.
-   - When a thread finishes its role on a card, start the next role's thread with its handoff message.
+   - The engineer opens the pull request against {base branch} before handing to QA.
+   - Every handoff and report after that carries the pull request link.
+   - Once the pull request is open, stop watching it. Fix review comments only when I pick them.
+   - When a thread finishes its role on a card, start the next role's thread with its handoff message, pull request link included.
    - Every role gets a new thread. The engineer's thread never tests or reviews its own card.
    ```
 
@@ -31,7 +33,7 @@ A project in Claude Code is one conversation with a coordinator that starts a th
 
 ## Features in parallel
 
-Each cloud thread has its own clone and branch, so parallel features don't need a worktree there. Threads that [run on your computer](https://code.claude.com/docs/en/claude-projects#run-a-thread-on-your-own-computer) share your folder. For those, propose a worktree as [worktrees.md](../repositories/worktrees.md) says. The folder's **Worktree** option, or `claude remote-control --spawn worktree`, also gives each thread its own. A thread that opened a pull request keeps watching it, and by default pushes fixes for failed checks and review comments. Tell it to leave findings to the fix round.
+Each cloud thread has its own clone and branch, so parallel features don't need a worktree there. Threads that [run on your computer](https://code.claude.com/docs/en/claude-projects#run-a-thread-on-your-own-computer) share your folder. For those, propose a worktree as [worktrees.md](../repositories/worktrees.md) says. The folder's **Worktree** option, or `claude remote-control --spawn worktree`, also gives each thread its own. A thread that opened a pull request keeps watching it, and by default pushes fixes for failed checks and review comments. That would act on the reviewer's inline comments before the human has chosen. The instruction above to stop watching is there for that. Check it on the first card.
 
 ## Hand off
 

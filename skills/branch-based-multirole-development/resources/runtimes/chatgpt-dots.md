@@ -23,9 +23,9 @@ Don't use the dot's background agents for the roles. They work inside the dot an
 
    ```text
    - Start a new Codex task for each role on a card. Never let one task build and test the same card.
-   - Begin each task with that role's brief and the handoff message, card link included.
+   - Begin each task with that role's brief and the handoff message, card link and pull request link included.
    - Every task on a card works on that card's branch, named like SHOP-8-saved-carts, from {base branch}. Never push to {base branch}.
-   - The engineer opens the pull request against {base branch} when handing to QA.
+   - The engineer opens the pull request against {base branch} before the handoff to QA. The code reviewer comments inline on it.
    - When a task finishes, read the card before you start the next role. A finished run doesn't mean that the work is done.
    - Never move a card to Done, and never merge. Those are mine.
    ```

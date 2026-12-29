@@ -88,6 +88,7 @@ hc get "$to"                           # its status
 hc send "$to" "$(cat handoff.md)"
 ```
 
+- `handoff.md` is the message from [SKILL.md](../../SKILL.md#handoff), pull request link included.
 - **No address, or more than one:** don't send. Several panes share the name of their tab, so tag the right one first.
 - **`hc send` refuses when the agent is blocked,** which means that it is at a question for the human. Don't use `--force`, because your text could answer that question. Leave the card in its stage and tell the human.
 - **Don't wait for the answer.** Your part ends with the message. The next role reports on the card.

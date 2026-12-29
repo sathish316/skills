@@ -26,7 +26,7 @@ Each cloud agent has its own machine and clone, so parallel features don't need 
 
 ## Hand off
 
-The coordinator passes work on, so an agent's last message to it must be the full handoff message.
+The coordinator passes work on, so an agent's last message to it must be the full handoff message, with the pull request link from the engineer's step on. Tell the coordinator to pass that link to every next agent.
 
 It can also act without a prompt on a schedule, a Slack channel, PR activity or CI runs, once you ask it to. The docs name no trigger for a card in Trello or Jira. To catch a missed handoff, ask it to check the board on a schedule.
 
