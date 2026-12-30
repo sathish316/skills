@@ -4,18 +4,30 @@
 [submodule "resources/mattpocock-skills"]
 	path = resources/mattpocock-skills
 	url = https://github.com/mattpocock/skills.git
+	shallow = true
+	branch = main
 [submodule "resources/maiobarbero-skills"]
 	path = resources/maiobarbero-skills
 	url = https://github.com/maiobarbero/my-ai-workflow.git
+	shallow = true
+	branch = main
 [submodule "resources/addyosmani-skills"]
 	path = resources/addyosmani-skills
 	url = https://github.com/addyosmani/agent-skills.git
+	shallow = true
+	branch = main
 [submodule "resources/superpowers"]
 	path = resources/superpowers
 	url = git@github.com:obra/superpowers.git
+	shallow = true
+	branch = main
 [submodule "resources/gstack"]
 	path = resources/gstack
 	url = git@github.com:garrytan/gstack.git
+	shallow = true
+	branch = main
 [submodule "resources/mazzsva-claude-skills"]
 	path = resources/mazzsva-claude-skills
 	url = git@github.com:mazzsva/claude-skills.git
+	shallow = true
+	branch = main
