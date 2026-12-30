@@ -26,8 +26,3 @@
 	url = git@github.com:garrytan/gstack.git
 	shallow = true
 	branch = main
-[submodule "resources/mazzsva-claude-skills"]
-	path = resources/mazzsva-claude-skills
-	url = git@github.com:mazzsva/claude-skills.git
-	shallow = true
-	branch = main
